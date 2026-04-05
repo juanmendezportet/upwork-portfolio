@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Orders{% endblock %}
+{% block nav_orders %}active{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h2>Orders</h2>
+        <p class="subtitle">{{ orders|length }} orders</p>
+    </div>
+</header>
+
+<!-- Status filter tabs -->
+<div class="filter-tabs">
+    <a href="/admin/orders?status=all" class="tab {% if current_status == 'all' %}active{% endif %}">
+        All
+    </a>
+    {% for key, info in statuses.items() %}
+    <a href="/admin/orders?status={{ key }}" class="tab {% if current_status == key %}active{% endif %}">
+        {{ info.emoji }} {{ info.label }}
+    </a>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Updated</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr class="clickable" onclick="window.location='/admin/orders/{{ order.id }}'">
+                <td><strong>#{{ order.id }}</strong></td>
+                <td>
+                    <div>{{ order.customer_name or 'Guest' }}</div>
+                    <small class="text-muted">{{ order.phone }}</small>
+                </td>
+                <td>{{ order.item_count }}</td>
+                <td>{{ bakery.currency }}{{ "{:,.0f}".format(order.total) }}</td>
+                <td>
+                    {% set s = statuses[order.status] %}
+                    <span class="badge" style="background: {{ s.color }}20; color: {{ s.color }}">
+                        {{ s.emoji }} {{ s.label }}
+                    </span>
+                </td>
+                <td>{{ order.created_at[:16].replace('T', ' ') }}</td>
+                <td>{{ order.updated_at[:16].replace('T', ' ') }}</td>
+            </tr>
+            {% endfor %}
+            {% if not orders %}
+            <tr><td colspan="7" class="empty">No orders found</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Tracker</title>
+<style>
+:root {
+  --bg: #F4F1EB;
+  --bg-subtle: #EDE9E1;
+  --card: #FFFFFF;
+  --card-border: #E8E5DE;
+  --card-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  --card-shadow-hover: 0 4px 16px rgba(0,0,0,0.07);
+  --text: #1F2937;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --gold: #C4923A;
+  --gold-light: #F5EFE0;
+  --gold-glow: rgba(196,146,58,0.15);
+  --green: #059669;
+  --green-light: #ECFDF5;
+  --blue: #3B82F6;
+  --blue-light: #EFF6FF;
+  --indigo: #6366F1;
+  --indigo-light: #EEF2FF;
+  --coral: #EF4444;
+  --coral-light: #FEF2F2;
+  --amber: #F59E0B;
+  --amber-light: #FFFBEB;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+  min-height: 100vh; -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), #D4A754, var(--gold)); z-index: 1000;
+}
+.container { max-width: 860px; margin: 0 auto; padding: 20px 20px 80px; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #111827 0%, #1E293B 60%, #111827 100%);
+  border-radius: var(--radius); padding: 32px 28px 24px; margin-bottom: 16px;
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; top: -40%; right: -15%; width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(196,146,58,0.1) 0%, transparent 70%); pointer-events: none;
+}
+.hero-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.hero-day { font-size: 28px; font-weight: 700; color: #F3F4F6; letter-spacing: -0.5px; }
+.hero-sub { font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 500; margin-top: 2px; letter-spacing: 2.5px; text-transform: uppercase; }
+.hero-badge { padding: 4px 14px; background: rgba(196,146,58,0.15); border: 1px solid rgba(196,146,58,0.25); border-radius: 20px; font-size: 11px; font-weight: 600; color: var(--gold); }
+.stats { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.stat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 500; position: relative; }
+.stat-value { font-weight: 700; color: var(--gold); }
+.stat-bar { width: 100%; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 2px; position: absolute; bottom: 3px; left: 0; right: 0; border-radius: 0 0 20px 20px; overflow: hidden; }
+.stat-bar-fill { height: 100%; border-radius: 0 0 20px 20px; }
+.g1-fill { background: var(--gold); }
+.g2-fill { background: var(--blue); }
+.g3-fill { background: var(--green); }
+
+/* Goal Progress Row */
+.goals-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.goal-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 18px 20px 16px; box-shadow: var(--card-shadow); position: relative; overflow: hidden; }
+.goal-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.goal-card.g1::before { background: var(--gold); }
+.goal-card.g2::before { background: var(--blue); }
+.goal-card.g3::before { background: var(--green); }
+.goal-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 6px; }
+.goal-metric { font-size: 22px; font-weight: 800; color: var(--text); line-height: 1.2; }
+.goal-metric span { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+.goal-detail { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.goal-bar { height: 4px; background: var(--bg-subtle); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.goal-bar-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
+.g1 .goal-bar-fill { background: var(--gold); }
+.g2 .goal-bar-fill { background: var(--blue); }
+.g3 .goal-bar-fill { background: var(--green); }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); box-shadow: var(--card-shadow); margin-bottom: 12px; transition: box-shadow 0.2s; }
+.card:hover { box-shadow: var(--card-shadow-hover); }
+.card-header { display: flex; align-items: center; gap: 10px; padding: 16px 20px; cursor: default; user-select: none; }
+.card-header.collapsible { cursor: pointer; }
+.card-header.collapsible:hover { background: rgba(0,0,0,0.012); border-radius: var(--radius) var(--radius) 0 0; }
+.card-icon { font-size: 16px; width: 24px; text-align: center; flex-shrink: 0; }
+.card-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: var(--text); flex: 1; }
+.card-count { font-size: 11px; font-weight: 600; color: var(--text-muted); padding: 2px 10px; background: var(--bg); border-radius: 10px; }
+.card-chevron { font-size: 11px; color: var(--text-muted); transition: transform 0.3s ease; }
+.card.open .card-chevron { transform: rotate(90deg); }
+.card-body-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+.card.open .card-body-wrap, .card.always-open .card-body-wrap { grid-template-rows: 1fr; }
+.card-body { overflow: hidden; padding: 0 20px; }
+.card.open .card-body, .card.always-open .card-body { padding: 0 20px 18px; }
+
+/* Two-Column */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+
+/* Checklist */
+.checklist { list-style: none; }
+.checklist li { display: flex; align-items: flex-start; padding: 6px 0; }
+.checklist li + li { border-top: 1px solid rgba(0,0,0,0.03); }
+input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px;
+  border: 2px solid #D1D5DB; border-radius: 5px; cursor: pointer;
+  transition: all 0.15s; flex-shrink: 0; margin-right: 10px; margin-top: 2px; position: relative;
+}
+input[type="checkbox"]:hover { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow); }
+input[type="checkbox"]:checked { background: var(--gold); border-color: var(--gold); }
+input[type="checkbox"]:checked::after {
+  content: ''; position: absolute; left: 4px; top: 1px; width: 6px; height: 10px;
+  border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+label { cursor: pointer; font-size: 13px; line-height: 1.5; flex: 1; }
+label.done { text-decoration: line-through; color: var(--text-muted); }
+
+/* Tags / Badges */
+.tag { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; vertical-align: middle; margin-left: 6px; }
+.tag.g1 { background: var(--gold-light); color: var(--gold); }
+.tag.g2 { background: var(--blue-light); color: var(--blue); }
+.tag.g3 { background: var(--green-light); color: var(--green); }
+.tag.urgent { background: var(--coral-light); color: var(--coral); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; vertical-align: middle; margin-right: 4px; }
+.badge.overdue { background: var(--coral-light); color: var(--coral); }
+.hl-category { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: var(--text-muted); margin: 18px 0 4px; padding-left: 28px; }
+.hl-category:first-child { margin-top: 0; }
+.focus-quote { border-left: 3px solid var(--gold); padding: 10px 14px; margin-bottom: 14px; background: var(--gold-light); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 13px; font-style: italic; color: var(--text-secondary); line-height: 1.6; }
+
+/* Trackers */
+.tracker { padding: 18px 20px; }
+.tracker-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 4px; }
+.tracker-value { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.tracker-sub { font-size: 12px; color: var(--text-secondary); }
+.tracker-bar { height: 6px; background: var(--bg-subtle); border-radius: 3px; margin-top: 12px; overflow: hidden; }
+.tracker-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+.tracker-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+.tracker-stat { font-size: 11px; color: var(--text-muted); }
+.tracker-stat strong { color: var(--text); font-weight: 700; }
+
+/* Meal Tracker */
+.meal-tracker-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.meal-cal-total { font-size: 28px; font-weight: 800; color: var(--text); line-height: 1; }
+.meal-cal-target { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+.meal-bar { height: 8px; background: var(--bg-subtle); border-radius: 4px; overflow: hidden; margin-bottom: 16px; }
+.meal-bar-fill { height: 100%; border-radius: 4px; background: var(--green); transition: width 0.4s ease; }
+.meal-bar-fill.over { background: var(--coral); }
+.meal-list { list-style: none; }
+.meal-list li { display: flex; align-items: center; padding: 8px 0; gap: 10px; }
+.meal-list li + li { border-top: 1px solid rgba(0,0,0,0.04); }
+.meal-list input[type="checkbox"] { margin-right: 0; }
+.meal-name { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); }
+.meal-name small { font-weight: 400; color: var(--text-secondary); display: block; font-size: 11px; }
+.meal-cal { font-size: 13px; font-weight: 700; color: var(--text-secondary); min-width: 60px; text-align: right; }
+.meal-list input:checked + .meal-name { color: var(--text-muted); text-decoration: line-through; }
+.meal-list input:checked ~ .meal-cal { color: var(--green); }
+
+.macro-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.macro-item { text-align: center; }
+.macro-item-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 4px; }
+.macro-item-bar { height: 6px; background: var(--bg-subtle); border-radius: 3px; overflow: hidden; margin-bottom: 3px; }
+.macro-item-fill { height: 100%; border-radius: 3px; background: var(--gold); transition: width 0.4s ease; }
+.macro-item-value { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+
+/* Heatmap */
+.heatmap { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.05); }
+.heatmap-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; }
+.heatmap-grid { display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column; grid-auto-columns: 10px; gap: 2px; width: max-content; margin: 0 auto; }
+.hm-day { width: 10px; height: 10px; border-radius: 2px; background: var(--bg-subtle); }
+.hm-day.run { background: var(--green); }
+.hm-day.gym { background: var(--blue); }
+.hm-day.both { background: var(--gold); }
+.hm-day.today-marker { outline: 2px solid var(--gold); outline-offset: 1px; }
+.heatmap-legend { display: flex; justify-content: center; gap: 14px; margin-top: 8px; font-size: 10px; color: var(--text-muted); }
+.heatmap-legend span { display: flex; align-items: center; gap: 4px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+/* Action Board */
+.action-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ab-project { padding: 16px 18px; background: var(--bg); border-radius: var(--radius-sm); }
+.ab-project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.ab-project-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text); }
+.ab-project-count { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+.ab-project-bar { height: 4px; background: rgba(0,0,0,0.06); border-radius: 2px; overflow: hidden; margin-bottom: 10px; }
+.ab-project-fill { height: 100%; border-radius: 2px; background: var(--gold); transition: width 0.4s ease; }
+.ab-checklist { list-style: none; }
+.ab-checklist li { display: flex; align-items: flex-start; padding: 4px 0; }
+.ab-checklist li + li { border-top: 1px solid rgba(0,0,0,0.03); }
+.ab-checklist input[type="checkbox"] { width: 16px; height: 16px; margin-right: 8px; margin-top: 2px; }
+.ab-checklist label { font-size: 12px; line-height: 1.45; flex: 1; cursor: pointer; color: var(--text-secondary); }
+.ab-checklist label.done { text-decoration: line-through; color: var(--text-muted); }
+.ab-source { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; flex-shrink: 0; margin-top: 6px; }
+.ab-source.claude { background: var(--blue); }
+.ab-source.manual { background: var(--gold); }
+.ab-stale-badge { font-size: 9px; color: var(--coral); font-weight: 600; margin-left: 4px; }
+.ab-waitlist-hint { font-size: 10px; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+
+@media (max-width: 600px) {
+  .action-board { grid-template-columns: 1fr; }
+}
+
+/* Today / Upcoming */
+.today-list { list-style: none; }
+.today-list li { padding: 5px 0; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.today-list li + li { border-top: 1px solid rgba(0,0,0,0.03); }
+.event-time { font-weight: 700; color: var(--text); font-size: 12px; min-width: 60px; }
+
+/* Fitness Forms */
+.fitness-form { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.fitness-form.visible { max-height: 200px; }
+.ff-card { background: var(--bg); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 6px; }
+.ff-question { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+.ff-options { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.ff-options button { padding: 4px 12px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card); font-size: 11px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; }
+.ff-options button.selected { background: var(--gold); color: white; border-color: var(--gold); }
+.ff-input { display: block; width: 100%; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 8px; font-size: 12px; margin-bottom: 6px; outline: none; font-family: inherit; }
+.ff-input:focus { border-color: var(--gold); }
+.ff-save { padding: 5px 16px; background: var(--gold); color: white; border: none; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.ff-saved { text-align: center; color: var(--green); font-weight: 600; font-size: 13px; }
+
+/* Undo Toast */
+.undo-toast { position: fixed; bottom: -80px; left: 50%; transform: translateX(-50%); background: #1F2937; color: #F9FAFB; padding: 12px 20px; border-radius: 12px; font-size: 13px; display: flex; align-items: center; gap: 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: bottom 0.35s ease; z-index: 999; }
+.undo-toast.visible { bottom: 28px; }
+.toast-text { flex: 1; font-weight: 500; }
+.toast-countdown { background: rgba(255,255,255,0.12); padding: 2px 10px; border-radius: 8px; font-weight: 700; font-size: 14px; min-width: 32px; text-align: center; }
+.toast-undo { padding: 4px 14px; background: var(--gold); border: none; border-radius: 8px; color: white; font-weight: 700; font-size: 12px; cursor: pointer; }
+
+/* Question of the Day */
+.qotd-options { display: flex; gap: 8px; flex-wrap: wrap; }
+.qotd-btn { padding: 8px 18px; border: 2px solid var(--card-border); border-radius: 10px; background: var(--card); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text); transition: all 0.15s; }
+.qotd-btn:hover { border-color: var(--indigo); color: var(--indigo); }
+.qotd-btn.selected { border-color: var(--indigo); background: var(--indigo-light); color: var(--indigo); font-weight: 600; }
+.qotd-btn.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+.qotd-btn.wrong { border-color: var(--coral); background: var(--coral-light); color: var(--coral); }
+
+/* Meal swap */
+.meal-swap-btn { font-size: 10px; color: var(--text-muted); cursor: pointer; border: none; background: none; padding: 2px 6px; border-radius: 4px; }
+.meal-swap-btn:hover { background: var(--bg); color: var(--text-secondary); }
+.meal-swap-form { display: none; padding: 8px 12px; background: var(--bg); border-radius: var(--radius-sm); margin: 6px 0 2px 28px; }
+.meal-swap-form.visible { display: block; }
+.meal-swap-form input { width: 100%; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 8px; font-size: 12px; font-family: inherit; outline: none; margin-bottom: 6px; }
+.meal-swap-form input:focus { border-color: var(--gold); }
+.meal-swap-form .swap-presets { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+.meal-swap-form .swap-preset { font-size: 10px; padding: 3px 8px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card); cursor: pointer; color: var(--text-secondary); }
+.meal-swap-form .swap-preset:hover { border-color: var(--gold); color: var(--gold); }
+.meal-swap-save { padding: 4px 12px; background: var(--gold); color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
+
+/* Swap Picker (Build Your Plate) */
+.swap-picker { max-height: 280px; overflow-y: auto; margin-bottom: 8px; }
+.swap-group-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin: 10px 0 4px; }
+.swap-group-label:first-child { margin-top: 0; }
+.swap-item { display: flex; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.03); }
+.swap-item-name { flex: 1; font-size: 12px; font-weight: 500; }
+.swap-item-unit { font-weight: 400; color: var(--text-muted); font-size: 10px; }
+.swap-item-cal { font-size: 11px; color: var(--text-muted); min-width: 55px; text-align: right; margin-right: 10px; }
+.swap-qty { display: flex; align-items: center; gap: 3px; }
+.swap-qty button { width: 22px; height: 22px; border: 1px solid var(--card-border); border-radius: 50%; background: var(--card); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; line-height: 1; }
+.swap-qty button:hover { border-color: var(--gold); color: var(--gold); }
+.swap-qty-val { min-width: 18px; text-align: center; font-weight: 700; font-size: 13px; color: var(--text-muted); }
+.swap-qty-val.active { color: var(--gold); }
+.swap-totals { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(0,0,0,0.08); margin-top: 6px; font-size: 11px; color: var(--text-secondary); flex-wrap: wrap; }
+.swap-totals strong { color: var(--text); font-weight: 800; }
+.swap-custom-toggle { font-size: 10px; color: var(--text-muted); cursor: pointer; border: none; background: none; text-decoration: underline; margin-top: 4px; }
+.swap-custom-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,0.04); }
+.swap-custom-row input { width: 100%; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 8px; font-size: 12px; font-family: inherit; outline: none; margin-bottom: 6px; }
+.swap-custom-row input:focus { border-color: var(--gold); }
+
+/* Nutrition streak */
+.nutrition-streak { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg); border-radius: var(--radius-sm); margin-bottom: 14px; }
+.streak-fire { font-size: 20px; }
+.streak-sub { font-size: 11px; color: var(--text-secondary); }
+.streak-text { font-size: 13px; font-weight: 600; color: var(--text); }
+
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+  .macro-bars { grid-template-columns: repeat(2, 1fr); }
+  .action-board { grid-template-columns: 1fr; }
+}
+
+/* Loading state */
+.loading { display: flex; align-items: center; justify-content: center; min-height: 60vh; }
+.loading-text { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <div class="loading"><div class="loading-text">Loading Daily Tracker&hellip;</div></div>
+</div>
+
+<!-- UNDO TOAST -->
+<div class="undo-toast" id="undo-toast">
+  <span class="toast-text"></span>
+  <span class="toast-countdown" id="countdown">5</span>
+  <button class="toast-undo" id="undo-btn">Undo</button>
+</div>
+
+<script>
+const STORAGE_KEY = 'daily-tracker-state';
+let DATA = null;
+let BRIEF_DATE = '';
+let MEAL_TARGETS = {};
+let MEAL_FIBER = {};
+let SUBSTITUTE_ITEMS = {};
+let QOTD_CORRECT = '';
+let QOTD_TOPIC = '';
+
+// ===== EMBEDDED DATA =====
+const EMBEDDED_DATA = {
+  "date": "2026-04-04",
+  "dayLabel": "Saturday, April 4",
+  "year": "2026",
+  "badge": "PMP Week 8",
+  "note": null,
+  "focus_quote": "PMP practice score dropped to 68% \u2014 below the 75% target. Focus on Earned Value Management today. Half-marathon is 8 weeks out \u2014 don't skip the long run tomorrow. MBA case deadline Tuesday \u2014 read Blue Apron case tonight.",
+  "hero": {
+    "stats": {
+      "income": {"current": 95, "target": 150, "unit": "K", "pct": 63},
+      "cfa": {"current": 12, "target": 48, "pct": 25},
+      "weight": {"current": 165, "target": 155, "pct": 65},
+      "gpa": 3.67,
+      "nutrition_streak": 4
+    }
+  },
+  "qotd": {
+    "topic": "Product Management",
+    "question": "When prioritizing features using the RICE framework, what does the 'I' stand for?",
+    "options": [
+      {"key": "a", "text": "A) Implementation cost"},
+      {"key": "b", "text": "B) Impact"},
+      {"key": "c", "text": "C) Integration complexity"}
+    ],
+    "correctAnswer": "b",
+    "explanation": "RICE stands for <strong>Reach, Impact, Confidence, and Effort</strong>. Impact measures how much a feature contributes to the goal on a per-user basis, typically scored 0.25x to 3x. It's the most subjective component but often the most important \u2014 a high-reach, low-impact feature wastes resources."
+  },
+  "hitList": [
+    {"id": "hl-0", "label": "Morning run \u2014 5K tempo", "detail": "~6:30 AM, target pace 8:30/mi", "category": "Health & Fitness", "tag": "fitness", "tagGoal": "g3", "fitness": "run", "overdueBadge": null, "reminderName": null, "reminderList": null},
+    {"id": "hl-1", "label": "Log all meals today", "detail": "Streak at 4 \u2014 keep building", "category": "Health & Fitness", "tag": "nutrition", "tagGoal": "g3", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
+    {"id": "hl-2", "label": "PMP Module 7: Risk Management \u2014 Part 2", "detail": "Lessons 7.04\u20137.06 (~25 min). Overdue from Wednesday.", "category": "Certification", "tag": "pmp", "tagGoal": "g2", "fitness": null, "overdueBadge": "2 days overdue", "reminderName": null, "reminderList": null},
+    {"id": "hl-3", "label": "PMP Practice: Earned Value Management", "detail": "15 questions, focus on CPI/SPI calculations", "category": "Certification", "tag": "pmp", "tagGoal": "g2", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
+    {"id": "hl-4", "label": "Read MBA case: Blue Apron Operations", "detail": "Operations Management class Tuesday \u2014 2 days to prep", "category": "Education", "tag": "mba", "tagGoal": "g2", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
+    {"id": "hl-5", "label": "Update product roadmap \u2014 Q3 ML features", "detail": "Add prioritization scores before Monday standup", "category": "Work", "tag": "work", "tagGoal": "g1", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
+    {"id": "hl-6", "label": "Transfer $500 to savings", "detail": "Monthly auto-transfer \u2014 verify it posted", "category": "Financial", "tag": "finance", "tagGoal": "g1", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
+    {"id": "hl-7", "label": "Call mom \u2014 weekly check-in", "detail": "Sunday tradition, but she's traveling tomorrow", "category": "Personal", "tag": "personal", "tagGoal": "g1", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null}
+  ],
+  "actionBoard": {
+    "Product (Work)": [
+      {"id": "ab-w-0", "threadId": "w-0", "text": "Finalize ML feature spec \u2014 stakeholder review Monday", "source": "claude"},
+      {"id": "ab-w-1", "threadId": "w-1", "text": "Review Q2 metrics dashboard with analytics team", "source": "claude"},
+      {"id": "ab-w-2", "threadId": "w-2", "text": "Draft user research plan for checkout redesign", "source": "claude"},
+      {"id": "ab-w-3", "threadId": "w-3", "text": "Schedule 1:1 with eng lead re: API migration timeline", "source": "claude"},
+      {"id": "ab-w-4", "threadId": "w-4", "text": "Prepare sprint retro deck \u2014 include velocity trends", "source": "manual"}
+    ],
+    "MBA Program": [
+      {"id": "ab-m-0", "threadId": "m-0", "text": "Blue Apron case write-up (Operations, due Tue)", "source": "claude"},
+      {"id": "ab-m-1", "threadId": "m-1", "text": "Group project: Market entry strategy presentation (Apr 12)", "source": "claude"},
+      {"id": "ab-m-2", "threadId": "m-2", "text": "Read Chapter 8: Supply Chain Analytics", "source": "claude"},
+      {"id": "ab-m-3", "threadId": "m-3", "text": "Register for Fall electives by Apr 15", "source": "claude"},
+      {"id": "ab-m-4", "threadId": "m-4", "text": "Study group Wednesday \u2014 review midterm topics", "source": "manual"}
+    ],
+    "PMP Certification": [
+      {"id": "ab-p-0", "threadId": "p-0", "text": "Module 7: Risk Management \u2014 2 lessons remaining", "source": "claude"},
+      {"id": "ab-p-1", "threadId": "p-1", "text": "Practice exam #3 (target: 75%+)", "source": "claude"},
+      {"id": "ab-p-2", "threadId": "p-2", "text": "Review weak areas: Earned Value Management", "source": "claude"},
+      {"id": "ab-p-3", "threadId": "p-3", "text": "Flashcards: ITTO inputs/outputs for Planning processes", "source": "claude"},
+      {"id": "ab-p-4", "threadId": "p-4", "text": "Schedule mock exam with study group \u2014 aim for next Saturday", "source": "manual"}
+    ],
+    "Personal": [
+      {"id": "ab-pr-0", "threadId": "pr-0", "text": "Half-marathon training \u2014 Week 8 of 16 (long run 10mi Sun)", "source": "manual"},
+      {"id": "ab-pr-1", "threadId": "pr-1", "text": "Review IBKR portfolio allocation \u2014 rebalance if >5% drift", "source": "claude"},
+      {"id": "ab-pr-2", "threadId": "pr-2", "text": "Meal prep Sunday \u2014 batch cook chicken + rice + veggies", "source": "claude"},
+      {"id": "ab-pr-3", "threadId": "pr-3", "text": "Book dentist appointment \u2014 overdue 2 months", "source": "claude"},
+      {"id": "ab-pr-4", "threadId": "pr-4", "text": "Research new running shoes \u2014 current pair at 400mi", "source": "claude"}
+    ]
+  },
+  "meals": {
+    "targets": {"cal": 2200, "p": 165, "c": 250, "f": 75, "fiber": 30},
+    "items": [
+      {"id": "meal-0", "name": "Pre-run Banana + Coffee", "time": "6:15 AM", "cal": 120, "p": 2, "c": 28, "f": 1, "fiber": 3},
+      {"id": "meal-1", "name": "Egg White Omelette + Whole Wheat Toast", "time": "8:00 AM", "cal": 320, "p": 28, "c": 30, "f": 8, "fiber": 3},
+      {"id": "meal-2", "name": "Grilled Chicken Salad + Quinoa", "time": "12:30 PM", "cal": 450, "p": 42, "c": 25, "f": 20, "fiber": 6},
+      {"id": "meal-3", "name": "Protein Shake + Oats + Berries", "time": "3:30 PM", "cal": 380, "p": 35, "c": 45, "f": 8, "fiber": 5},
+      {"id": "meal-4", "name": "Salmon + Brown Rice + Roasted Veggies", "time": "7:00 PM", "cal": 550, "p": 40, "c": 55, "f": 18, "fiber": 7},
+      {"id": "meal-5", "name": "Greek Yogurt + Mixed Berries", "time": "9:00 PM", "cal": 180, "p": 18, "c": 22, "f": 4, "fiber": 3}
+    ]
+  },
+  "mealTargets": {"cal": 2200, "p": 165, "c": 250, "f": 75, "fiber": 30},
+  "substituteItems": {},
+  "trackers": {
+    "cfa": {
+      "title": "PMP Certification",
+      "current": "Risk Management \u2014 Module 7",
+      "detail": "12 of 48 modules complete",
+      "barPct": 25,
+      "barColor": "#3B82F6",
+      "borderColor": "#3B82F6",
+      "stats": [
+        {"label": "Weeks to Exam", "value": "24"},
+        {"label": "Pace Needed", "value": "1.5/wk"},
+        {"label": "Practice Score", "value": "72%"},
+        {"label": "Weak Area", "value": "EVM"}
+      ],
+      "next": "Module 8: Quality Management starts Monday"
+    },
+    "mba": {
+      "title": "MBA \u2014 Part-Time Evening",
+      "current": "Operations Mgmt + Strategy",
+      "detailHtml": "Next class: <strong>Tue Apr 7</strong> \u2014 Operations Management<br>Case due: Blue Apron Operations Analysis",
+      "barPct": 50,
+      "barColor": "#6366F1",
+      "borderColor": "#6366F1",
+      "stats": [
+        {"label": "GPA", "value": "3.67"},
+        {"label": "Next Class", "value": "Tue 6PM"},
+        {"label": "Cases Due", "value": "2 this week"},
+        {"label": "Graduation", "value": "Dec 2027"}
+      ],
+      "warning": "Midterm exam \u2014 Operations Management, Apr 14 (10 days)"
+    }
+  },
+  "schedule": {
+    "today": [
+      {"time": "6:30 AM", "text": "Morning run \u2014 5K tempo"},
+      {"time": "10:00 AM", "text": "Product team standup"},
+      {"time": "2:00 PM", "text": "1:1 with VP Product"}
+    ],
+    "upcoming": [
+      {"date": "Apr 5", "text": "Long run \u2014 10 miles (half-marathon training)"},
+      {"date": "Apr 7", "text": "MBA: Operations Management (6 PM)"},
+      {"date": "Apr 7", "text": "Sprint planning (10 AM)"},
+      {"date": "Apr 8", "text": "PMP study group (7 PM)"},
+      {"date": "Apr 9", "text": "MBA: Strategy (6 PM)"},
+      {"date": "Apr 14", "text": "Operations Management Midterm"},
+      {"date": "Apr 15", "text": "MBA elective registration deadline"}
+    ]
+  },
+  "inbox": {
+    "action": [
+      {"from": "VP Product", "text": "Review ML feature prioritization deck before Monday standup \u2014 need your input on scoring."},
+      {"from": "MBA Program Office", "text": "Fall elective registration opens Apr 10, closes Apr 15 \u2014 select 2 courses."},
+      {"from": "Fidelity", "text": "Monthly portfolio summary available \u2014 review 401k allocation vs target."}
+    ],
+    "actionCount": 3,
+    "fyi": [
+      {"from": "PMI", "text": "PMP exam prep: New practice questions available in your study portal"},
+      {"from": "Strava", "text": "Weekly training summary: 18.2 miles this week, on pace for half-marathon"},
+      {"from": "Coursera", "text": "New course recommendation: Advanced Product Analytics"}
+    ],
+    "fyiCount": 3
+  }
+};
+
+// ===== FITNESS HEATMAP DATA (8 weeks) =====
+const HEATMAP_DATA = (function() {
+  // Generate 56 days of realistic run+gym data
+  // Pattern: Run Mon/Wed/Fri/Sun, Gym Tue/Thu/Sat — with some missed days
+  const today = new Date('2026-04-04');
+  const log = [];
+  const missedRuns = new Set([3, 10, 17, 24, 38, 45]); // days ago that were missed runs
+  const missedGyms = new Set([5, 12, 19, 33, 40, 47]); // days ago that were missed gyms
+  for (let i = 55; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const dow = d.getDay(); // 0=Sun
+    const key = d.toISOString().slice(0, 10);
+    // Run days: Mon(1), Wed(3), Fri(5), Sun(0)
+    if ([0, 1, 3, 5].includes(dow) && !missedRuns.has(i)) {
+      log.push({ date: key, type: 'run' });
+    }
+    // Gym days: Tue(2), Thu(4), Sat(6)
+    if ([2, 4, 6].includes(dow) && !missedGyms.has(i)) {
+      log.push({ date: key, type: 'gym' });
+    }
+  }
+  return log;
+})();
+
+// ===== RENDER ENGINE =====
+function init() {
+  DATA = EMBEDDED_DATA;
+
+  BRIEF_DATE = DATA.date;
+  MEAL_TARGETS = DATA.mealTargets || DATA.meals?.targets || { cal: 2200, p: 165, c: 250, f: 75, fiber: 30 };
+  SUBSTITUTE_ITEMS = DATA.substituteItems || {};
+  QOTD_CORRECT = DATA.qotd?.correctAnswer || '';
+  QOTD_TOPIC = DATA.qotd?.topic || '';
+
+  // Build fiber map from meals
+  MEAL_FIBER = {};
+  (DATA.meals?.items || []).forEach(m => { MEAL_FIBER[m.id] = m.fiber || 0; });
+
+  document.title = `Daily Tracker \u2014 ${DATA.dayLabel || DATA.date}`;
+  document.getElementById('app').innerHTML = renderAll();
+  attachHandlers();
+  loadSavedState();
+}
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function renderAll() {
+  return renderHero() + renderGoals() + renderQOTD() + renderHitList() + renderActionBoard() +
+    renderTrackers() + renderNutrition() + renderSchedule() + renderInbox();
+}
+
+// ----- HERO -----
+function renderHero() {
+  const h = DATA.hero?.stats || {};
+  const stats = [];
+  if (h.income) stats.push(`<div class="stat"><span>&#128176; Income</span><span class="stat-value">${h.income.current}K</span><span style="color:rgba(255,255,255,0.3)">/${h.income.target}K</span><div class="stat-bar"><div class="stat-bar-fill g1-fill" style="width:${h.income.pct}%"></div></div></div>`);
+  if (h.cfa) stats.push(`<div class="stat"><span>&#128218; PMP</span><span class="stat-value">${h.cfa.current}/${h.cfa.target}</span><div class="stat-bar"><div class="stat-bar-fill g2-fill" style="width:${h.cfa.pct}%"></div></div></div>`);
+  if (h.weight) stats.push(`<div class="stat"><span>&#128170; Weight</span><span class="stat-value">${h.weight.current}</span><span style="color:rgba(255,255,255,0.3)">/${h.weight.target}</span><div class="stat-bar"><div class="stat-bar-fill g3-fill" style="width:${h.weight.pct}%"></div></div></div>`);
+  if (h.gpa !== undefined) stats.push(`<div class="stat"><span>&#127891; GPA</span><span class="stat-value">${h.gpa}</span></div>`);
+  stats.push(`<div class="stat"><span>&#127860; Nutrition</span><span class="stat-value" id="hero-meal-streak">${h.nutrition_streak || 0}d streak</span></div>`);
+
+  return `<div class="hero">
+  <div class="hero-top">
+    <div><div class="hero-day">${esc(DATA.dayLabel)}</div><div class="hero-sub">Daily Tracker &mdash; ${DATA.year}</div></div>
+    <div class="hero-badge">${esc(DATA.badge)}</div>
+  </div>
+  <div class="stats">${stats.join('')}</div>
+</div>`;
+}
+
+// ----- GOAL PROGRESS ROW -----
+function renderGoals() {
+  const h = DATA.hero?.stats || {};
+  return `<div class="goals-row">
+  <div class="goal-card g1">
+    <div class="goal-label">Goal 1 &mdash; Career Growth</div>
+    <div class="goal-metric">$${h.income?.current || 0}K <span>/ $${h.income?.target || 0}K</span></div>
+    <div class="goal-detail">Annual income target</div>
+    <div class="goal-bar"><div class="goal-bar-fill" style="width:${h.income?.pct || 0}%"></div></div>
+  </div>
+  <div class="goal-card g2">
+    <div class="goal-label">Goal 2 &mdash; Academic</div>
+    <div class="goal-metric">3.67 <span>GPA</span></div>
+    <div class="goal-detail">PMP ${h.cfa?.current || 0}/${h.cfa?.target || 0} modules (${h.cfa?.pct || 0}%)</div>
+    <div class="goal-bar"><div class="goal-bar-fill" style="width:${h.cfa?.pct || 0}%"></div></div>
+  </div>
+  <div class="goal-card g3">
+    <div class="goal-label">Goal 3 &mdash; Health &amp; Fitness</div>
+    <div class="goal-metric">${h.weight?.current || 0} <span>/ ${h.weight?.target || 0} lbs</span></div>
+    <div class="goal-detail">Weight target (${h.weight?.pct || 0}% progress)</div>
+    <div class="goal-bar"><div class="goal-bar-fill" style="width:${h.weight?.pct || 0}%"></div></div>
+  </div>
+</div>`;
+}
+
+// ----- QOTD -----
+function renderQOTD() {
+  const q = DATA.qotd;
+  if (!q) return '';
+  const opts = (q.options || []).map(o =>
+    `<button class="qotd-btn" data-answer="${esc(o.key)}" onclick="selectAnswer(this)">${esc(o.text)}</button>`
+  ).join('');
+  return `<div class="card always-open" style="border-left: 3px solid var(--indigo);">
+  <div class="card-header" style="padding-bottom:0">
+    <span class="card-icon">&#129504;</span>
+    <span class="card-title">Question of the Day</span>
+    <span class="card-count" style="background:var(--indigo-light);color:var(--indigo)">${esc(q.topic)}</span>
+  </div>
+  <div class="card-body-wrap"><div class="card-body">
+    <p style="font-size:14px;font-weight:500;color:var(--text);margin:10px 0 12px;line-height:1.6;">${esc(q.question)}</p>
+    <div class="qotd-options" id="qotd-options">${opts}</div>
+    <div class="qotd-reveal" id="qotd-reveal" style="display:none">
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:12px;padding:12px 14px;background:var(--bg);border-radius:var(--radius-sm);line-height:1.65;">${q.explanation || ''}</div>
+    </div>
+  </div></div>
+</div>`;
+}
+
+// ----- HIT LIST -----
+function renderHitList() {
+  const items = DATA.hitList || [];
+  const cats = {};
+  items.forEach(it => {
+    const c = it.category || 'Other';
+    if (!cats[c]) cats[c] = [];
+    cats[c].push(it);
+  });
+  let html = '';
+  for (const [cat, list] of Object.entries(cats)) {
+    html += `<div class="hl-category">${esc(cat)}</div><ul class="checklist">`;
+    list.forEach(it => {
+      const attrs = [];
+      if (it.fitness) attrs.push(`data-fitness="${esc(it.fitness)}"`);
+      if (it.reminderName) attrs.push(`data-reminder-name="${esc(it.reminderName)}" data-reminder-list="${esc(it.reminderList || '')}"`);
+      const badge = it.overdueBadge ? `<span class="badge overdue">${esc(it.overdueBadge)}</span> ` : '';
+      const fitnessForm = it.fitness ? '<div class="fitness-form"><div class="fitness-form-inner"></div></div>' : '';
+      html += `<li><input type="checkbox" id="${esc(it.id)}" ${attrs.join(' ')}><label for="${esc(it.id)}">${badge}<strong>${esc(it.label)}</strong> &mdash; ${esc(it.detail)} <span class="tag ${it.tagGoal}">${esc(it.tag)}</span></label>${fitnessForm}</li>`;
+    });
+    html += '</ul>';
+  }
+  return `<div class="card always-open">
+  <div class="card-header">
+    <span class="card-icon">&#9889;</span>
+    <span class="card-title">Today's Hit List</span>
+    <span class="card-count" id="hl-progress">0 / ${items.length}</span>
+  </div>
+  <div class="card-body-wrap"><div class="card-body">
+    <div class="focus-quote">${DATA.focus_quote || DATA.focusQuote || ''}</div>
+    ${html}
+  </div></div>
+</div>`;
+}
+
+// ----- ACTION BOARD -----
+function renderActionBoard() {
+  const ab = DATA.actionBoard || {};
+  const projects = Object.keys(ab);
+  let total = 0;
+  let projHtml = '';
+  for (const proj of projects) {
+    const items = ab[proj] || [];
+    total += items.length;
+    let listHtml = '';
+    items.forEach(it => {
+      listHtml += `<li>
+        <span class="ab-source ${esc(it.source)}"></span>
+        <input type="checkbox" id="${esc(it.id)}" data-project="${esc(proj)}" data-thread-id="${esc(it.threadId)}">
+        <label for="${esc(it.id)}">${esc(it.text)}</label>
+      </li>`;
+    });
+    projHtml += `<div class="ab-project" data-project="${esc(proj)}">
+      <div class="ab-project-header">
+        <span class="ab-project-name">${esc(proj)}</span>
+        <span class="ab-project-count">0 / ${items.length}</span>
+      </div>
+      <div class="ab-project-bar"><div class="ab-project-fill" style="width:0%"></div></div>
+      <ul class="ab-checklist">${listHtml}</ul>
+    </div>`;
+  }
+  return `<div class="card always-open">
+  <div class="card-header">
+    <span class="card-icon">&#128203;</span>
+    <span class="card-title">Action Board</span>
+    <span class="card-count" id="ab-progress">0 / ${total}</span>
+  </div>
+  <div class="card-body-wrap"><div class="card-body">
+    <div class="action-board">${projHtml}</div>
+  </div></div>
+</div>`;
+}
+
+// ----- TRACKERS -----
+function renderTrackers() {
+  const cfa = DATA.trackers?.cfa;
+  const mba = DATA.trackers?.mba;
+  if (!cfa && !mba) return '';
+  function renderTracker(t) {
+    const statsRow = (t.stats || []).map(s => `<span class="tracker-stat">${esc(s.label)}: <strong>${esc(s.value)}</strong></span>`).join('');
+    const warning = t.warning ? `<span style="color:var(--coral);font-weight:600">&#9888; ${esc(t.warning)}</span>` : '';
+    const detail = t.detailHtml || (t.detail ? (t.detail.includes('<') ? t.detail : `<span style="color:var(--coral);font-weight:600">&#9888; ${esc(t.detail)}</span>`) : '');
+    const nextRow = t.next ? `<div class="tracker-row" style="margin-top:4px"><span class="tracker-stat">Next: <strong>${esc(t.next)}</strong></span></div>` : '';
+    return `<div class="card always-open">
+      <div class="tracker" style="border-top: 3px solid ${t.borderColor || t.barColor}; border-radius: var(--radius) var(--radius) 0 0;">
+        <div class="tracker-label">${esc(t.title)}</div>
+        <div class="tracker-value">${esc(t.current)}</div>
+        <div class="tracker-sub">${detail}${warning ? '<br>' + warning : ''}</div>
+        <div class="tracker-bar"><div class="tracker-bar-fill" style="width:${t.barPct}%; background:${t.barColor}"></div></div>
+        <div class="tracker-row">${statsRow}</div>
+        ${nextRow}
+      </div>
+    </div>`;
+  }
+  return `<div class="two-col">${cfa ? renderTracker(cfa) : ''}${mba ? renderTracker(mba) : ''}</div>`;
+}
+
+// ----- NUTRITION -----
+function renderNutrition() {
+  const meals = DATA.meals?.items || [];
+  const tgt = MEAL_TARGETS;
+  let mealHtml = '';
+  meals.forEach(m => {
+    mealHtml += `<li>
+      <input type="checkbox" id="${esc(m.id)}" data-cal="${m.cal}" data-p="${m.p}" data-c="${m.c}" data-f="${m.f}" data-onplan="true">
+      <div class="meal-name">${esc(m.name)} <small>${esc(m.time)}</small></div>
+      <div class="meal-cal">${m.cal} cal</div>
+      <button class="meal-swap-btn" onclick="toggleSwap(this)">&#9998;</button>
+      <div class="meal-swap-form"></div>
+    </li>`;
+  });
+
+  return `<div class="card always-open">
+  <div class="card-header">
+    <span class="card-icon">&#127860;</span>
+    <span class="card-title">Today's Nutrition</span>
+  </div>
+  <div class="card-body-wrap"><div class="card-body">
+    <div class="nutrition-streak">
+      <span class="streak-fire">&#128293;</span>
+      <div>
+        <div class="streak-text"><span id="nutrition-streak-count">${DATA.hero?.stats?.nutrition_streak || 0}</span> day on-plan streak</div>
+        <div class="streak-sub">Check off meals as you eat them. Tap &#9998; to log a swap.</div>
+      </div>
+    </div>
+    <div class="meal-tracker-header">
+      <div><div class="meal-cal-total"><span id="cal-current">0</span> <span class="meal-cal-target">/ ${tgt.cal?.toLocaleString()} cal</span></div></div>
+      <div style="font-size:12px;color:var(--text-secondary)" id="cal-pct">0%</div>
+    </div>
+    <div class="meal-bar"><div class="meal-bar-fill" id="cal-bar" style="width:0%"></div></div>
+    <ul class="meal-list">${mealHtml}</ul>
+    <div class="macro-bars">
+      <div class="macro-item"><div class="macro-item-label">Protein</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-p" style="width:0%"></div></div><div class="macro-item-value"><span id="val-p">0</span> /${tgt.p}g P</div></div>
+      <div class="macro-item"><div class="macro-item-label">Carbs</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-c" style="width:0%;background:var(--blue)"></div></div><div class="macro-item-value"><span id="val-c">0</span> /${tgt.c}g C</div></div>
+      <div class="macro-item"><div class="macro-item-label">Fat</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-f" style="width:0%;background:var(--coral)"></div></div><div class="macro-item-value"><span id="val-f">0</span> /${tgt.f}g F</div></div>
+      <div class="macro-item"><div class="macro-item-label">Fiber</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-fiber" style="width:0%;background:var(--green)"></div></div><div class="macro-item-value"><span id="val-fiber">0</span> /${tgt.fiber}g fiber</div></div>
+    </div>
+    <div class="heatmap">
+      <div class="heatmap-label">Activity &mdash; Last 8 Weeks</div>
+      <div class="heatmap-grid" id="heatmap"></div>
+      <div class="heatmap-legend">
+        <span><div class="legend-dot" style="background:var(--green)"></div> Run</span>
+        <span><div class="legend-dot" style="background:var(--blue)"></div> Gym</span>
+        <span><div class="legend-dot" style="background:var(--gold)"></div> Both</span>
+        <span><div class="legend-dot" style="background:var(--bg-subtle)"></div> Rest</span>
+      </div>
+    </div>
+  </div></div>
+</div>`;
+}
+
+// ----- SCHEDULE -----
+function renderSchedule() {
+  const s = DATA.schedule;
+  if (!s) return '';
+  const todayNote = DATA.note ? ` <span style="color:var(--green)">${esc(DATA.note)}</span>` : '';
+  const todayItems = (s.today || []).map(e => `<li><span class="event-time">${esc(e.time)}</span> ${esc(e.text)}</li>`).join('');
+  const upcoming = (s.upcoming || []).map(e => `<li><span class="event-time">${esc(e.date)}</span> ${esc(e.text)}</li>`).join('');
+  return `<div class="card open">
+  <div class="card-header collapsible" onclick="toggleCard(this)">
+    <span class="card-icon">&#128197;</span>
+    <span class="card-title">Today &amp; Upcoming</span>
+    <span class="card-chevron">&#9654;</span>
+  </div>
+  <div class="card-body-wrap"><div class="card-body">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:6px;">Today${todayNote}</div>
+    <ul class="today-list">${todayItems}</ul>
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin:14px 0 6px;">Next 14 Days</div>
+    <ul class="today-list">${upcoming}</ul>
+  </div></div>
+</div>`;
+}
+
+// ----- INBOX -----
+function renderInbox() {
+  const inbox = DATA.inbox;
+  if (!inbox) return '';
+  const actionItems = (inbox.action || []).map(e => `<li><strong>${esc(e.from)}</strong> &mdash; ${esc(e.text)}</li>`).join('');
+  const fyiItems = (inbox.fyi || []).map(e => `<li><strong>${esc(e.from)}</strong> &mdash; ${esc(e.text)}</li>`).join('');
+  return `<div class="card">
+  <div class="card-header collapsible" onclick="toggleCard(this)">
+    <span class="card-icon">&#128231;</span>
+    <span class="card-title">Inbox</span>
+    <span class="card-count">${inbox.actionCount || 0} actions &bull; ${inbox.fyiCount || 0} FYI</span>
+    <span class="card-chevron">&#9654;</span>
+  </div>
+  <div class="card-body-wrap"><div class="card-body">
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--coral);margin-bottom:4px;">Action Required</div>
+    <ul class="today-list">${actionItems}</ul>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin:10px 0 4px;">FYI</div>
+    <ul class="today-list">${fyiItems}</ul>
+  </div></div>
+</div>`;
+}
+
+// ===== INTERACTIVITY =====
+
+function updateMealTracker() {
+  let cal = 0, p = 0, c = 0, f = 0, fiber = 0;
+  document.querySelectorAll('.meal-list input[type="checkbox"]').forEach(box => {
+    if (box.checked) {
+      cal += parseInt(box.dataset.cal || 0);
+      p += parseInt(box.dataset.p || 0);
+      c += parseInt(box.dataset.c || 0);
+      f += parseInt(box.dataset.f || 0);
+      fiber += (MEAL_FIBER[box.id] || 0);
+    }
+  });
+  document.getElementById('cal-current').textContent = cal.toLocaleString();
+  const pct = Math.round((cal / MEAL_TARGETS.cal) * 100);
+  document.getElementById('cal-pct').textContent = pct + '%';
+  const calBar = document.getElementById('cal-bar');
+  calBar.style.width = Math.min(pct, 100) + '%';
+  calBar.classList.toggle('over', pct > 105);
+  document.getElementById('val-p').textContent = p;
+  document.getElementById('bar-p').style.width = Math.min((p / MEAL_TARGETS.p) * 100, 100) + '%';
+  document.getElementById('val-c').textContent = c;
+  document.getElementById('bar-c').style.width = Math.min((c / MEAL_TARGETS.c) * 100, 100) + '%';
+  document.getElementById('val-f').textContent = f;
+  document.getElementById('bar-f').style.width = Math.min((f / MEAL_TARGETS.f) * 100, 100) + '%';
+  document.getElementById('val-fiber').textContent = fiber;
+  document.getElementById('bar-fiber').style.width = Math.min((fiber / MEAL_TARGETS.fiber) * 100, 100) + '%';
+}
+
+function updateHitListProgress() {
+  const all = document.querySelectorAll('[id^="hl-"]');
+  const done = [...all].filter(b => b.checked).length;
+  const el = document.getElementById('hl-progress');
+  if (el) el.textContent = `${done} / ${all.length}`;
+}
+
+function updateAbTotalProgress() {
+  const all = document.querySelectorAll('.ab-checklist input[type="checkbox"]');
+  const done = [...all].filter(b => b.checked).length;
+  const el = document.getElementById('ab-progress');
+  if (el) el.textContent = `${done} / ${all.length}`;
+}
+
+function updateAbProgress(project) {
+  const container = document.querySelector(`.ab-project[data-project="${project}"]`);
+  if (!container) return;
+  const all = container.querySelectorAll('.ab-checklist input[type="checkbox"]');
+  const done = [...all].filter(b => b.checked).length;
+  const countEl = container.querySelector('.ab-project-count');
+  if (countEl) countEl.textContent = `${done} / ${all.length}`;
+  const fillEl = container.querySelector('.ab-project-fill');
+  if (fillEl) fillEl.style.width = (all.length > 0 ? Math.round(done / all.length * 100) : 0) + '%';
+}
+
+function toggleCard(header) { header.parentElement.classList.toggle('open'); }
+
+// Fitness Form
+function showFitnessForm(checkbox) {
+  const li = checkbox.closest('li');
+  const formWrap = li.querySelector('.fitness-form');
+  if (!formWrap) return;
+  const type = checkbox.dataset.fitness;
+  const inner = formWrap.querySelector('.fitness-form-inner');
+  const html = type === 'run'
+    ? `<div class="ff-question">How'd it feel?</div>
+       <div class="ff-options" data-field="feeling">
+         <button data-value="easy">Easy</button><button data-value="good">Good</button>
+         <button data-value="tough">Tough</button><button data-value="dead">Dead</button>
+       </div>
+       <input type="text" class="ff-input" placeholder="Distance (e.g. 5k)" data-field="distance">
+       <input type="text" class="ff-input" placeholder="Quick note (optional)" data-field="note">`
+    : `<div class="ff-question">How hard did you push?</div>
+       <div class="ff-options" data-field="intensity">
+         <button data-value="cruising">Cruising</button><button data-value="pushed">Pushed it</button>
+         <button data-value="failure">To failure</button><button data-value="beyond">Beyond</button>
+       </div>
+       <input type="text" class="ff-input" placeholder="Quick note (optional)" data-field="note">`;
+  inner.innerHTML = `<div class="ff-card">${html}<button class="ff-save">Save</button></div>`;
+  formWrap.classList.add('visible');
+  inner.querySelectorAll('.ff-options button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+  });
+  inner.querySelector('.ff-save').addEventListener('click', () => {
+    const data = { type };
+    inner.querySelectorAll('.ff-options').forEach(g => { const s = g.querySelector('.selected'); if (s) data[g.dataset.field] = s.dataset.value; });
+    inner.querySelectorAll('.ff-input').forEach(i => { if (i.value.trim()) data[i.dataset.field] = i.value.trim(); });
+    // No server call — just show confirmation
+    inner.innerHTML = '<div class="ff-card"><div class="ff-saved">Logged!</div></div>';
+    setTimeout(() => { formWrap.classList.remove('visible'); inner.innerHTML = ''; }, 1200);
+  });
+}
+function hideFitnessForm(cb) {
+  const fw = cb.closest('li')?.querySelector('.fitness-form');
+  if (fw) { fw.classList.remove('visible'); fw.querySelector('.fitness-form-inner').innerHTML = ''; }
+}
+
+// Undo Toast
+let activeUndo = null;
+function showUndoToast(checkbox) {
+  if (activeUndo) { clearInterval(activeUndo.interval); activeUndo = null; }
+  const toast = document.getElementById('undo-toast');
+  const name = checkbox.dataset.reminderName;
+  toast.querySelector('.toast-text').textContent = `Completing "${name}"`;
+  toast.classList.add('visible');
+  let sec = 5;
+  const cd = document.getElementById('countdown');
+  cd.textContent = sec;
+  const iv = setInterval(() => {
+    sec--;
+    cd.textContent = sec;
+    if (sec <= 0) {
+      clearInterval(iv); toast.classList.remove('visible'); activeUndo = null;
+      // No server call
+    }
+  }, 1000);
+  activeUndo = { interval: iv, checkbox, name };
+  document.getElementById('undo-btn').onclick = () => {
+    clearInterval(iv); toast.classList.remove('visible');
+    checkbox.checked = false;
+    const label = checkbox.nextElementSibling;
+    if (label && label.tagName === 'LABEL') label.classList.remove('done');
+    saveState(); updateHitListProgress(); activeUndo = null;
+  };
+}
+function cancelUndoForBox(cb) {
+  if (activeUndo && activeUndo.checkbox === cb) {
+    clearInterval(activeUndo.interval);
+    document.getElementById('undo-toast').classList.remove('visible');
+    activeUndo = null;
+  }
+}
+
+// QOTD
+function selectAnswer(btn) {
+  const opts = document.getElementById('qotd-options');
+  const isCorrect = btn.dataset.answer === QOTD_CORRECT;
+  opts.querySelectorAll('.qotd-btn').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.answer === QOTD_CORRECT) b.classList.add('correct');
+    else if (b === btn && !isCorrect) b.classList.add('wrong');
+  });
+  btn.classList.add('selected');
+  document.getElementById('qotd-reveal').style.display = 'block';
+  // No server call
+}
+
+// Meal swap
+function toggleSwap(btn) {
+  const li = btn.closest('li');
+  const form = li.querySelector('.meal-swap-form');
+  if (!form) return;
+  if (form.classList.contains('visible')) { form.classList.remove('visible'); return; }
+  const mealId = li.querySelector('input[type="checkbox"]').id;
+  const items = SUBSTITUTE_ITEMS[mealId];
+  if (!items) {
+    form.innerHTML = `<input type="text" placeholder="Describe what you ate..." class="swap-text" style="width:100%;padding:6px 10px;border:1px solid var(--card-border);border-radius:8px;font-size:12px;font-family:inherit;outline:none;margin-bottom:6px;">
+      <input type="number" placeholder="Estimated calories" class="swap-cal-input" style="width:100%;padding:6px 10px;border:1px solid var(--card-border);border-radius:8px;font-size:12px;font-family:inherit;outline:none;margin-bottom:6px;">
+      <button class="meal-swap-save" onclick="saveCustomSwap(this)">Log swap</button>`;
+    form.classList.add('visible');
+    return;
+  }
+  let html = '<div class="swap-picker">';
+  const hasGroups = items.some(i => i.group);
+  if (hasGroups) {
+    const groups = {};
+    items.forEach((item, idx) => { const g = item.group || 'Other'; if (!groups[g]) groups[g] = []; groups[g].push({ ...item, idx }); });
+    for (const [groupName, groupItems] of Object.entries(groups)) {
+      html += `<div class="swap-group-label">${groupName}</div>`;
+      groupItems.forEach(item => { html += renderSwapItem(item, item.idx); });
+    }
+  } else {
+    items.forEach((item, idx) => { html += renderSwapItem(item, idx); });
+  }
+  html += '</div>';
+  html += `<div class="swap-totals" id="swap-totals-${mealId}"><strong>0</strong> cal &middot; 0g P &middot; 0g C &middot; 0g F</div>`;
+  html += `<button class="meal-swap-save" onclick="applyPlate(this)">Log This</button>`;
+  html += `<button class="swap-custom-toggle" onclick="showCustomFallback(this)">Ate something else? Enter custom</button>`;
+  html += `<div class="swap-custom-row" style="display:none"><input type="text" placeholder="Describe what you ate..."><input type="number" placeholder="Estimated calories"><button class="meal-swap-save" onclick="saveCustomSwap(this)">Log custom</button></div>`;
+  form.innerHTML = html;
+  form.classList.add('visible');
+  form.querySelectorAll('.swap-qty button').forEach(qBtn => {
+    qBtn.addEventListener('click', () => {
+      const valEl = qBtn.parentElement.querySelector('.swap-qty-val');
+      let val = parseInt(valEl.textContent);
+      if (qBtn.textContent.includes('+')) val++; else val = Math.max(0, val - 1);
+      valEl.textContent = val;
+      valEl.classList.toggle('active', val > 0);
+      updateSwapTotals(form, mealId);
+    });
+  });
+}
+
+function renderSwapItem(item, idx) {
+  return `<div class="swap-item" data-idx="${idx}">
+    <span class="swap-item-name">${item.name} <span class="swap-item-unit">/ ${item.unit}</span></span>
+    <span class="swap-item-cal">${item.cal} cal</span>
+    <div class="swap-qty"><button>\u2212</button><span class="swap-qty-val">0</span><button>+</button></div>
+  </div>`;
+}
+
+function updateSwapTotals(form, mealId) {
+  const items = SUBSTITUTE_ITEMS[mealId];
+  let cal = 0, p = 0, c = 0, f = 0;
+  form.querySelectorAll('.swap-item').forEach(row => {
+    const idx = parseInt(row.dataset.idx);
+    const qty = parseInt(row.querySelector('.swap-qty-val').textContent);
+    if (qty > 0 && items[idx]) { cal += items[idx].cal * qty; p += items[idx].p * qty; c += items[idx].c * qty; f += items[idx].f * qty; }
+  });
+  const el = document.getElementById('swap-totals-' + mealId);
+  if (el) el.innerHTML = `<strong>${cal}</strong> cal &middot; ${p}g P &middot; ${c}g C &middot; ${f}g F`;
+}
+
+function applyPlate(btn) {
+  const form = btn.closest('.meal-swap-form');
+  const li = form.closest('li');
+  const checkbox = li.querySelector('input[type="checkbox"]');
+  const mealId = checkbox.id;
+  const items = SUBSTITUTE_ITEMS[mealId];
+  let cal = 0, p = 0, c = 0, f = 0, fiber = 0;
+  const plateParts = [];
+  form.querySelectorAll('.swap-item').forEach(row => {
+    const idx = parseInt(row.dataset.idx);
+    const qty = parseInt(row.querySelector('.swap-qty-val').textContent);
+    if (qty > 0 && items[idx]) {
+      cal += items[idx].cal * qty; p += items[idx].p * qty; c += items[idx].c * qty; f += items[idx].f * qty;
+      fiber += (items[idx].fiber || 0) * qty;
+      plateParts.push(`${qty}x ${items[idx].name}`);
+    }
+  });
+  if (plateParts.length === 0) return;
+  checkbox.dataset.cal = cal; checkbox.dataset.p = p; checkbox.dataset.c = c; checkbox.dataset.f = f;
+  checkbox.dataset.onplan = 'false';
+  MEAL_FIBER[mealId] = fiber;
+  const mealName = li.querySelector('.meal-name');
+  const calDisplay = li.querySelector('.meal-cal');
+  const origName = mealName.textContent.split('\n')[0].trim();
+  const desc = plateParts.join(', ');
+  mealName.innerHTML = `<s style="color:var(--text-muted);font-size:11px">${origName}</s><br><span style="color:var(--amber);font-weight:600;font-size:12px">${desc}</span>`;
+  calDisplay.textContent = cal.toLocaleString() + ' cal';
+  calDisplay.style.color = 'var(--amber)';
+  checkbox.checked = true;
+  form.classList.remove('visible');
+  saveState();
+  updateMealTracker();
+}
+
+function showCustomFallback(btn) {
+  const row = btn.nextElementSibling;
+  row.style.display = row.style.display === 'none' ? 'block' : 'none';
+}
+
+function saveCustomSwap(btn) {
+  const container = btn.parentElement;
+  const li = container.closest('li');
+  const form = container.closest('.meal-swap-form');
+  const checkbox = li.querySelector('input[type="checkbox"]');
+  const inputs = container.querySelectorAll('input');
+  const text = inputs[0].value.trim();
+  const cal = parseInt(inputs[1].value) || 0;
+  if (!text && !cal) return;
+  checkbox.dataset.onplan = 'false';
+  if (cal) { checkbox.dataset.cal = cal; checkbox.dataset.p = '0'; checkbox.dataset.c = '0'; checkbox.dataset.f = '0'; }
+  const mealName = li.querySelector('.meal-name');
+  const calDisplay = li.querySelector('.meal-cal');
+  mealName.innerHTML = `<s style="color:var(--text-muted);font-size:11px">${mealName.textContent.split('\n')[0].trim()}</s><br><span style="color:var(--amber);font-weight:600;font-size:12px">${text || 'custom'}</span>`;
+  if (cal) { calDisplay.textContent = cal.toLocaleString() + ' cal'; calDisplay.style.color = 'var(--amber)'; }
+  checkbox.checked = true;
+  form.classList.remove('visible');
+  saveState();
+  updateMealTracker();
+}
+
+// ===== STATE PERSISTENCE (localStorage) =====
+function saveState() {
+  const state = {};
+  document.querySelectorAll('input[type="checkbox"]').forEach(box => {
+    if (box.id) state[box.id] = box.checked;
+  });
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    stored[BRIEF_DATE] = state;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+  } catch (e) {}
+}
+
+function loadSavedState() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const today = stored[BRIEF_DATE] || {};
+    Object.entries(today).forEach(([id, checked]) => {
+      const box = document.getElementById(id);
+      if (box) {
+        box.checked = checked;
+        const label = box.nextElementSibling;
+        if (label && label.tagName === 'LABEL') label.classList.toggle('done', checked);
+      }
+    });
+    updateHitListProgress();
+    updateMealTracker();
+    document.querySelectorAll('.ab-project').forEach(p => updateAbProgress(p.dataset.project));
+    updateAbTotalProgress();
+  } catch (e) {}
+}
+
+// ===== ATTACH HANDLERS (after render) =====
+function attachHandlers() {
+  // Checkbox handlers
+  document.querySelectorAll('input[type="checkbox"]').forEach(box => {
+    box.addEventListener('change', () => {
+      const label = box.nextElementSibling;
+      if (label && label.tagName === 'LABEL') label.classList.toggle('done', box.checked);
+      saveState();
+      if (box.id.startsWith('hl-')) updateHitListProgress();
+      if (box.id.startsWith('meal-')) {
+        updateMealTracker();
+      }
+      if (box.dataset.fitness) {
+        if (box.checked) showFitnessForm(box); else hideFitnessForm(box);
+      }
+      if (box.dataset.reminderName) {
+        if (box.checked) showUndoToast(box); else cancelUndoForBox(box);
+      }
+    });
+  });
+
+  // Action Board handlers
+  document.querySelectorAll('.ab-checklist input[type="checkbox"]').forEach(box => {
+    box.addEventListener('change', () => {
+      const label = box.nextElementSibling || box.closest('li').querySelector('label');
+      if (label) label.classList.toggle('done', box.checked);
+      const project = box.dataset.project;
+      updateAbProgress(project);
+      updateAbTotalProgress();
+      saveState();
+    });
+  });
+
+  // Load heatmap
+  loadHeatmap();
+}
+
+// ===== HEATMAP =====
+function loadHeatmap() {
+  const grid = document.getElementById('heatmap');
+  if (!grid) return;
+  const today = new Date(BRIEF_DATE);
+  const map = {};
+  HEATMAP_DATA.forEach(e => { if (!map[e.date]) map[e.date] = new Set(); map[e.date].add(e.type); });
+  for (let i = 55; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const div = document.createElement('div');
+    div.className = 'hm-day';
+    const acts = map[key];
+    if (acts) {
+      if (acts.has('run') && acts.has('gym')) div.classList.add('both');
+      else if (acts.has('run')) div.classList.add('run');
+      else if (acts.has('gym')) div.classList.add('gym');
+    }
+    if (i === 0) div.classList.add('today-marker');
+    grid.appendChild(div);
+  }
+}
+
+// ===== GO =====
+init();
+</script>
+</body>
+</html>

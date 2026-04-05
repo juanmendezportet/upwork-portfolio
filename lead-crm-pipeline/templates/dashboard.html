@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — {{ app.name }}{% endblock %}
+{% block nav_dash %}active{% endblock %}
+
+{% block content %}
+<div class="page-top">
+    <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">{{ now.strftime('%A, %B %d') }} — {{ stats.total_leads }} total leads</p>
+    </div>
+    <a href="/capture" class="btn btn-primary">+ New Lead</a>
+</div>
+
+<!-- KPI Row -->
+<div class="metric-row">
+    <div class="metric-card">
+        <span class="metric-label">Pipeline Value</span>
+        <span class="metric-value">${{ "{:,.0f}".format(stats.pipeline_value) }}</span>
+        <span class="metric-sub">{{ stats.total_leads - stats.won_count }} active leads</span>
+    </div>
+    <div class="metric-card highlight">
+        <span class="metric-label">Won Revenue</span>
+        <span class="metric-value">${{ "{:,.0f}".format(stats.won_value) }}</span>
+        <span class="metric-sub">{{ stats.won_count }} deals closed</span>
+    </div>
+    <div class="metric-card">
+        <span class="metric-label">Conversion Rate</span>
+        <span class="metric-value">{{ "{:.1f}".format(stats.conversion_rate) }}%</span>
+        <span class="metric-sub">won / (won + lost)</span>
+    </div>
+    <div class="metric-card">
+        <span class="metric-label">New This Week</span>
+        <span class="metric-value">{{ stats.new_this_week }}</span>
+        <span class="metric-sub">{{ stats.pending_events }} follow-ups pending</span>
+    </div>
+</div>
+
+<!-- Pipeline Funnel -->
+<div class="card">
+    <h2 class="card-title">Pipeline Funnel</h2>
+    <div class="funnel">
+        {% for stage in stages %}
+        {% if stage.key not in ('won', 'lost') %}
+        {% set data = stats.by_stage.get(stage.key, {'count': 0, 'total_value': 0}) %}
+        <div class="funnel-step">
+            <div class="funnel-bar" style="background: {{ stage.color }}20; border-left: 4px solid {{ stage.color }}">
+                <div class="funnel-info">
+                    <span class="funnel-icon">{{ stage.icon }}</span>
+                    <span class="funnel-name">{{ stage.label }}</span>
+                </div>
+                <div class="funnel-stats">
+                    <strong>{{ data.count }}</strong>
+                    <span>${{ "{:,.0f}".format(data.total_value) }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+<div class="two-col">
+    <!-- Source Breakdown -->
+    <div class="card">
+        <h2 class="card-title">Lead Sources</h2>
+        {% if stats.sources %}
+        <div class="source-list">
+            {% set max_count = stats.sources[0].count if stats.sources else 1 %}
+            {% for src in stats.sources %}
+            {% set info = source_lookup.get(src.source, {'icon': '📌', 'label': src.source}) %}
+            <div class="source-row">
+                <span class="source-icon">{{ info.icon }}</span>
+                <span class="source-name">{{ info.label }}</span>
+                <div class="source-bar-track">
+                    <div class="source-bar" style="width: {{ (src.count / max_count * 100)|int }}%"></div>
+                </div>
+                <strong class="source-count">{{ src.count }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-state">No leads yet — submit one via the capture form!</p>
+        {% endif %}
+    </div>
+
+    <!-- Upcoming Follow-ups -->
+    <div class="card">
+        <h2 class="card-title">Upcoming Follow-ups</h2>
+        {% if upcoming %}
+        <div class="event-list">
+            {% for event in upcoming[:10] %}
+            <div class="event-row">
+                <span class="event-channel {{ event.channel }}">
+                    {% if event.channel == 'whatsapp' %}💬{% else %}📧{% endif %}
+                </span>
+                <div class="event-info">
+                    <strong>{{ event.lead_name }}</strong>
+                    <span>{{ event.subject or 'WhatsApp message' }}</span>
+                </div>
+                <span class="event-time">{{ event.scheduled_at[:10] }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-state">No upcoming follow-ups</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="card">
+    <h2 class="card-title">Recent Activity</h2>
+    {% if recent_activity %}
+    <div class="activity-feed">
+        {% for item in recent_activity %}
+        <div class="activity-item">
+            <span class="activity-dot
+                {% if 'created' in item.action %}dot-green
+                {% elif 'sent' in item.action %}dot-blue
+                {% elif 'stage' in item.action %}dot-purple
+                {% else %}dot-gray{% endif %}
+            "></span>
+            <div class="activity-content">
+                <span class="activity-text">
+                    {% if item.get('lead_name') %}<strong>{{ item.lead_name }}</strong> — {% endif %}
+                    {{ item.details or item.action }}
+                </span>
+                <span class="activity-time">{{ item.timestamp[:16].replace('T', ' ') }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No activity yet</p>
+    {% endif %}
+</div>
+
+<!-- Run Automations Button -->
+<div class="action-bar">
+    <form method="post" action="/automations/run" id="runForm">
+        <button type="submit" class="btn btn-outline" onclick="this.textContent='Running...'; this.disabled=true; document.getElementById('runForm').submit();">
+            ⚡ Run Pending Automations
+        </button>
+    </form>
+    <span class="action-hint">{{ stats.pending_events }} pending • {{ stats.sent_events }} sent</span>
+</div>
+{% endblock %}

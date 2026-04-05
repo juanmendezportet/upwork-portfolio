@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Leads — {{ app.name }}{% endblock %}
+{% block nav_leads %}active{% endblock %}
+
+{% block content %}
+<div class="page-top">
+    <div>
+        <h1 class="page-title">Leads</h1>
+        <p class="page-sub">{{ leads|length }} results</p>
+    </div>
+    <a href="/capture" class="btn btn-primary">+ New Lead</a>
+</div>
+
+<!-- Filters -->
+<div class="filter-bar">
+    <form method="get" action="/leads" class="filter-form">
+        <select name="stage" onchange="this.form.submit()">
+            <option value="all" {% if current_stage == 'all' %}selected{% endif %}>All Stages</option>
+            {% for s in stages %}
+            <option value="{{ s.key }}" {% if current_stage == s.key %}selected{% endif %}>{{ s.icon }} {{ s.label }}</option>
+            {% endfor %}
+        </select>
+        <select name="source" onchange="this.form.submit()">
+            <option value="all" {% if current_source == 'all' %}selected{% endif %}>All Sources</option>
+            {% for s in sources %}
+            <option value="{{ s.key }}" {% if current_source == s.key %}selected{% endif %}>{{ s.icon }} {{ s.label }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" name="search" value="{{ search }}" placeholder="Search name, email, company..." class="search-input">
+        <button type="submit" class="btn btn-sm">Search</button>
+    </form>
+</div>
+
+<!-- Leads Table -->
+<div class="card no-pad">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Source</th>
+                <th>Stage</th>
+                <th>Value</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lead in leads %}
+            <tr class="clickable" onclick="window.location='/leads/{{ lead.id }}'">
+                <td>
+                    <div class="lead-name">{{ lead.name }}</div>
+                    <div class="lead-email">{{ lead.email or '' }}</div>
+                </td>
+                <td>{{ lead.company or '—' }}</td>
+                <td>
+                    {% set src = source_lookup.get(lead.source, {'icon': '📌', 'label': lead.source}) %}
+                    {{ src.icon }} {{ src.label }}
+                </td>
+                <td>
+                    {% set st = stage_lookup.get(lead.stage, {'icon': '❓', 'label': lead.stage, 'color': '#999'}) %}
+                    <span class="stage-badge" style="background: {{ st.color }}15; color: {{ st.color }}; border: 1px solid {{ st.color }}30">
+                        {{ st.icon }} {{ st.label }}
+                    </span>
+                </td>
+                <td>{% if lead.value > 0 %}${{ "{:,.0f}".format(lead.value) }}{% else %}—{% endif %}</td>
+                <td>{{ lead.created_at[:10] }}</td>
+            </tr>
+            {% endfor %}
+            {% if not leads %}
+            <tr><td colspan="6" class="empty-state">No leads found</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

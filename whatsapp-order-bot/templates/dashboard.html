@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h2>Dashboard</h2>
+        <p class="subtitle">{{ now.strftime('%A, %B %d, %Y') }}</p>
+    </div>
+    <div class="header-actions">
+        <span class="badge badge-green">{{ customer_count }} Customers</span>
+    </div>
+</header>
+
+<!-- KPI Cards -->
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Today's Orders</div>
+        <div class="kpi-value">{{ stats_today.total_orders }}</div>
+        <div class="kpi-sub">{{ stats_week.total_orders }} this week</div>
+    </div>
+    <div class="kpi-card accent">
+        <div class="kpi-label">Today's Revenue</div>
+        <div class="kpi-value">{{ bakery.currency }}{{ "{:,.0f}".format(stats_today.total_revenue) }}</div>
+        <div class="kpi-sub">{{ bakery.currency }}{{ "{:,.0f}".format(stats_week.total_revenue) }} this week</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Avg Order Value</div>
+        <div class="kpi-value">{{ bakery.currency }}{{ "{:,.0f}".format(stats_today.avg_order) }}</div>
+        <div class="kpi-sub">{{ bakery.currency }}{{ "{:,.0f}".format(stats_week.avg_order) }} weekly avg</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Active Now</div>
+        <div class="kpi-value">{{ stats_today.pending + stats_today.preparing }}</div>
+        <div class="kpi-sub">
+            <span class="dot dot-yellow"></span> {{ stats_today.pending }} pending
+            <span class="dot dot-orange"></span> {{ stats_today.preparing }} preparing
+        </div>
+    </div>
+</div>
+
+<!-- Two-column layout -->
+<div class="grid-2col">
+    <!-- Status Breakdown -->
+    <div class="card">
+        <h3>Order Status — Today</h3>
+        <div class="status-bars">
+            {% set total = stats_today.total_orders or 1 %}
+            {% for key, info in statuses.items() if key != 'cancelled' %}
+            {% set count = stats_today.get(key, 0) %}
+            <div class="status-row">
+                <span class="status-label">{{ info.emoji }} {{ info.label }}</span>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: {{ (count / total * 100)|int }}%; background: {{ info.color }}"></div>
+                </div>
+                <span class="status-count">{{ count }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Top Items -->
+    <div class="card">
+        <h3>Top Items — Last 7 Days</h3>
+        <table class="table">
+            <thead>
+                <tr><th>Item</th><th>Qty</th><th>Revenue</th></tr>
+            </thead>
+            <tbody>
+                {% for item in top_items[:8] %}
+                <tr>
+                    <td>{{ item.item_name }}</td>
+                    <td>{{ item.qty }}</td>
+                    <td>{{ bakery.currency }}{{ "{:,.0f}".format(item.revenue) }}</td>
+                </tr>
+                {% endfor %}
+                {% if not top_items %}
+                <tr><td colspan="3" class="empty">No orders yet</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Recent Orders -->
+<div class="card">
+    <div class="card-header">
+        <h3>Recent Orders</h3>
+        <a href="/admin/orders" class="btn btn-sm">View All →</a>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in recent_orders %}
+            <tr class="clickable" onclick="window.location='/admin/orders/{{ order.id }}'">
+                <td><strong>#{{ order.id }}</strong></td>
+                <td>{{ order.customer_name or order.phone }}</td>
+                <td>{{ order.item_count }}</td>
+                <td>{{ bakery.currency }}{{ "{:,.0f}".format(order.total) }}</td>
+                <td>
+                    {% set s = statuses[order.status] %}
+                    <span class="badge" style="background: {{ s.color }}20; color: {{ s.color }}">
+                        {{ s.emoji }} {{ s.label }}
+                    </span>
+                </td>
+                <td>{{ order.created_at[:16].replace('T', ' ') }}</td>
+            </tr>
+            {% endfor %}
+            {% if not recent_orders %}
+            <tr><td colspan="6" class="empty">No orders yet — use the Chat Simulator to test!</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Hourly Chart -->
+{% if hourly %}
+<div class="card">
+    <h3>Orders by Hour — Today</h3>
+    <div class="hourly-chart">
+        {% set max_count = hourly|map(attribute='count')|max %}
+        {% for h in hourly %}
+        <div class="hour-bar">
+            <div class="hour-fill" style="height: {{ (h.count / max_count * 100)|int }}%">
+                <span class="hour-count">{{ h.count }}</span>
+            </div>
+            <span class="hour-label">{{ h.hour }}h</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

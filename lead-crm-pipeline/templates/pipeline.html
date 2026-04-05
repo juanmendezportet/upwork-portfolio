@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Pipeline — {{ app.name }}{% endblock %}
+{% block nav_pipe %}active{% endblock %}
+
+{% block content %}
+<div class="page-top">
+    <div>
+        <h1 class="page-title">Pipeline</h1>
+        <p class="page-sub">Drag-and-drop style kanban view</p>
+    </div>
+</div>
+
+<div class="kanban">
+    {% for stage in stages %}
+    <div class="kanban-column">
+        <div class="kanban-header" style="border-top-color: {{ stage.color }}">
+            <span>{{ stage.icon }} {{ stage.label }}</span>
+            <span class="kanban-count">{{ stage_data[stage.key]|length }}</span>
+        </div>
+        <div class="kanban-cards">
+            {% for lead in stage_data[stage.key] %}
+            <a href="/leads/{{ lead.id }}" class="kanban-card">
+                <div class="kanban-card-name">{{ lead.name }}</div>
+                {% if lead.company %}
+                <div class="kanban-card-company">{{ lead.company }}</div>
+                {% endif %}
+                {% if lead.value > 0 %}
+                <div class="kanban-card-value">${{ "{:,.0f}".format(lead.value) }}</div>
+                {% endif %}
+                <div class="kanban-card-meta">
+                    <span>{{ lead.source }}</span>
+                    <span>{{ lead.created_at[:10] }}</span>
+                </div>
+            </a>
+            {% endfor %}
+            {% if not stage_data[stage.key] %}
+            <div class="kanban-empty">No leads</div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}Capture Lead — {{ app.name }}{% endblock %}
+{% block nav_capture %}active{% endblock %}
+
+{% block content %}
+<div class="page-top">
+    <div>
+        <h1 class="page-title">Lead Capture Form</h1>
+        <p class="page-sub">This form POSTs to <code>/webhook/lead</code> — the same endpoint your website, Typeform, or Zapier would use.</p>
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <h2 class="card-title">Submit a Lead</h2>
+        <form method="post" action="/webhook/lead" id="captureForm" class="capture-form">
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="name" required placeholder="e.g. María García">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="maria@company.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" name="phone" placeholder="+1 809 555 1234">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Company</label>
+                <input type="text" name="company" placeholder="Company name">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Source</label>
+                    <select name="source">
+                        {% for s in sources %}
+                        <option value="{{ s.key }}">{{ s.icon }} {{ s.label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Deal Value ($)</label>
+                    <input type="number" name="value" placeholder="0" min="0" step="100">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Notes</label>
+                <textarea name="notes" rows="3" placeholder="Any additional context..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">⚡ Capture Lead</button>
+        </form>
+
+        <div id="result" class="result-box" style="display:none"></div>
+    </div>
+
+    <!-- API Info -->
+    <div>
+        <div class="card">
+            <h2 class="card-title">Webhook API</h2>
+            <p style="margin-bottom: 16px; color: #6b7280; font-size: 14px;">
+                Send a POST request to capture leads from any source.
+            </p>
+            <div class="code-block">
+                <div class="code-header">POST /webhook/lead</div>
+<pre>{
+  "name": "María García",
+  "email": "maria@company.com",
+  "phone": "+18095551234",
+  "company": "Acme Corp",
+  "source": "website",
+  "value": 5000,
+  "notes": "Interested in automation"
+}</pre>
+            </div>
+            <div class="code-block">
+                <div class="code-header">Response</div>
+<pre>{
+  "status": "ok",
+  "lead_id": 42,
+  "message": "Lead captured: María García",
+  "automations_scheduled": 5
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">What Happens Next</h2>
+            <div class="steps-list">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <div>
+                        <strong>Lead Captured</strong>
+                        <p>Stored in database, appears in pipeline</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <div>
+                        <strong>WhatsApp Welcome (Day 0)</strong>
+                        <p>Instant personalized greeting via WhatsApp</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <div>
+                        <strong>Intro Email (Day 1)</strong>
+                        <p>Detailed email with your services</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-num">4</span>
+                    <div>
+                        <strong>Value Proposition (Day 3)</strong>
+                        <p>Case study and social proof email</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-num">5</span>
+                    <div>
+                        <strong>WhatsApp Check-in (Day 7)</strong>
+                        <p>Friendly follow-up on WhatsApp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('captureForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const data = Object.fromEntries(new FormData(form));
+    const resultBox = document.getElementById('result');
+
+    try {
+        const res = await fetch('/webhook/lead', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data),
+        });
+        const json = await res.json();
+        resultBox.innerHTML = `
+            <div class="result-success">
+                ✅ <strong>${json.message}</strong><br>
+                Lead ID: #${json.lead_id} • ${json.automations_scheduled} automations scheduled<br>
+                <a href="/leads/${json.lead_id}">View Lead →</a>
+            </div>
+        `;
+        resultBox.style.display = 'block';
+        form.reset();
+    } catch (err) {
+        resultBox.innerHTML = `<div class="result-error">❌ Error: ${err.message}</div>`;
+        resultBox.style.display = 'block';
+    }
+});
+</script>
+{% endblock %}

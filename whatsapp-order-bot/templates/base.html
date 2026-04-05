@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ bakery.name }}{% endblock %} — Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">🥐</span>
+            <div>
+                <h1>{{ bakery.name }}</h1>
+                <span class="brand-sub">Order Dashboard</span>
+            </div>
+        </div>
+        <nav>
+            <a href="/admin" class="nav-item {% block nav_dashboard %}{% endblock %}">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a href="/admin/orders" class="nav-item {% block nav_orders %}{% endblock %}">
+                <span class="nav-icon">📦</span> Orders
+            </a>
+            <a href="/chat" class="nav-item {% block nav_chat %}{% endblock %}">
+                <span class="nav-icon">💬</span> Chat Simulator
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            <span>Bot Online</span>
+        </div>
+    </aside>
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/script.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block nav_orders %}active{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <a href="/admin/orders" class="back-link">← Back to Orders</a>
+        <h2>Order #{{ order.id }}</h2>
+    </div>
+    <div class="header-actions">
+        {% set s = statuses[order.status] %}
+        <span class="badge badge-lg" style="background: {{ s.color }}20; color: {{ s.color }}">
+            {{ s.emoji }} {{ s.label }}
+        </span>
+    </div>
+</header>
+
+<div class="grid-2col">
+    <!-- Order Items -->
+    <div class="card">
+        <h3>Items</h3>
+        <table class="table">
+            <thead>
+                <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+                {% for item in order.items %}
+                <tr>
+                    <td>{{ item.item_name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ bakery.currency }}{{ "{:,.0f}".format(item.unit_price) }}</td>
+                    <td>{{ bakery.currency }}{{ "{:,.0f}".format(item.total_price) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Subtotal</td>
+                    <td>{{ bakery.currency }}{{ "{:,.0f}".format(order.subtotal) }}</td>
+                </tr>
+                <tr>
+                    <td colspan="3">Tax (ITBIS 18%)</td>
+                    <td>{{ bakery.currency }}{{ "{:,.0f}".format(order.tax) }}</td>
+                </tr>
+                <tr>
+                    <td colspan="3">Delivery</td>
+                    <td>{% if order.delivery_fee > 0 %}{{ bakery.currency }}{{ "{:,.0f}".format(order.delivery_fee) }}{% else %}FREE{% endif %}</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3"><strong>Total</strong></td>
+                    <td><strong>{{ bakery.currency }}{{ "{:,.0f}".format(order.total) }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <!-- Order Info + Actions -->
+    <div>
+        <!-- Customer Info -->
+        <div class="card">
+            <h3>Customer</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Phone</span>
+                    <span class="info-value">{{ order.customer.phone }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Name</span>
+                    <span class="info-value">{{ order.customer.name or 'Guest' }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Total Orders</span>
+                    <span class="info-value">{{ order.customer.total_orders }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Lifetime Spend</span>
+                    <span class="info-value">{{ bakery.currency }}{{ "{:,.0f}".format(order.customer.total_spent) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timestamps -->
+        <div class="card">
+            <h3>Timeline</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <div>
+                        <strong>Created</strong>
+                        <span>{{ order.created_at[:19].replace('T', ' ') }}</span>
+                    </div>
+                </div>
+                {% if order.confirmed_at %}
+                <div class="timeline-item">
+                    <span class="timeline-dot dot-green"></span>
+                    <div>
+                        <strong>Confirmed</strong>
+                        <span>{{ order.confirmed_at[:19].replace('T', ' ') }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                {% if order.completed_at %}
+                <div class="timeline-item">
+                    <span class="timeline-dot dot-blue"></span>
+                    <div>
+                        <strong>Completed</strong>
+                        <span>{{ order.completed_at[:19].replace('T', ' ') }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Status Update -->
+        {% if order.status not in ('delivered', 'cancelled') %}
+        <div class="card">
+            <h3>Update Status</h3>
+            <div class="status-actions">
+                {% for key, info in statuses.items() %}
+                {% if key != order.status %}
+                <form method="post" action="/admin/orders/{{ order.id }}/status" style="display:inline">
+                    <input type="hidden" name="status" value="{{ key }}">
+                    <button type="submit" class="btn btn-status" style="border-color: {{ info.color }}; color: {{ info.color }}">
+                        {{ info.emoji }} {{ info.label }}
+                    </button>
+                </form>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

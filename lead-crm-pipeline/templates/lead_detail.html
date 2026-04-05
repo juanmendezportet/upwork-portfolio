@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}{{ lead.name }} — {{ app.name }}{% endblock %}
+{% block nav_leads %}active{% endblock %}
+
+{% block content %}
+<div class="page-top">
+    <div>
+        <a href="/leads" class="back-link">← All Leads</a>
+        <h1 class="page-title">{{ lead.name }}</h1>
+        <p class="page-sub">
+            {% set st = stage_lookup.get(lead.stage, {'icon': '❓', 'label': lead.stage, 'color': '#999'}) %}
+            <span class="stage-badge" style="background: {{ st.color }}15; color: {{ st.color }}; border: 1px solid {{ st.color }}30">
+                {{ st.icon }} {{ st.label }}
+            </span>
+            {% if lead.value > 0 %} — ${{ "{:,.0f}".format(lead.value) }}{% endif %}
+        </p>
+    </div>
+</div>
+
+<div class="two-col">
+    <!-- Left Column: Info + Stage + Notes -->
+    <div>
+        <!-- Contact Info -->
+        <div class="card">
+            <h2 class="card-title">Contact Info</h2>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <label>Email</label>
+                    <span>{{ lead.email or '—' }}</span>
+                </div>
+                <div class="detail-item">
+                    <label>Phone</label>
+                    <span>{{ lead.phone or '—' }}</span>
+                </div>
+                <div class="detail-item">
+                    <label>Company</label>
+                    <span>{{ lead.company or '—' }}</span>
+                </div>
+                <div class="detail-item">
+                    <label>Source</label>
+                    {% set src = source_lookup.get(lead.source, {'icon': '📌', 'label': lead.source}) %}
+                    <span>{{ src.icon }} {{ src.label }}</span>
+                </div>
+                <div class="detail-item">
+                    <label>Created</label>
+                    <span>{{ lead.created_at[:19].replace('T', ' ') }}</span>
+                </div>
+                <div class="detail-item">
+                    <label>Last Updated</label>
+                    <span>{{ lead.updated_at[:19].replace('T', ' ') }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Stage -->
+        <div class="card">
+            <h2 class="card-title">Update Stage</h2>
+            <div class="stage-buttons">
+                {% for s in stages %}
+                <form method="post" action="/leads/{{ lead.id }}/stage" style="display:inline">
+                    <input type="hidden" name="stage" value="{{ s.key }}">
+                    <button type="submit"
+                        class="stage-btn {% if s.key == lead.stage %}active{% endif %}"
+                        style="--stage-color: {{ s.color }}"
+                        {% if s.key == lead.stage %}disabled{% endif %}>
+                        {{ s.icon }} {{ s.label }}
+                    </button>
+                </form>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Add Note -->
+        <div class="card">
+            <h2 class="card-title">Add Note</h2>
+            <form method="post" action="/leads/{{ lead.id }}/note" class="note-form">
+                <textarea name="note" placeholder="Type a note..." rows="3"></textarea>
+                <button type="submit" class="btn btn-primary btn-sm">Save Note</button>
+            </form>
+            {% if lead.notes %}
+            <div class="notes-display">
+                <pre>{{ lead.notes }}</pre>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Right Column: Events + Activity -->
+    <div>
+        <!-- Automation Timeline -->
+        <div class="card">
+            <h2 class="card-title">Automation Timeline</h2>
+            {% if events %}
+            <div class="timeline">
+                {% for event in events %}
+                <div class="timeline-item">
+                    <div class="timeline-marker {% if event.status == 'sent' %}sent{% endif %}">
+                        {% if event.channel == 'whatsapp' %}💬{% else %}📧{% endif %}
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <strong>{{ event.subject or 'WhatsApp Message' }}</strong>
+                            <span class="status-tag {{ event.status }}">{{ event.status }}</span>
+                        </div>
+                        <p class="timeline-body">{{ event.body[:120] }}{% if event.body|length > 120 %}...{% endif %}</p>
+                        <span class="timeline-time">
+                            Scheduled: {{ event.scheduled_at[:16].replace('T', ' ') }}
+                            {% if event.executed_at %} • Sent: {{ event.executed_at[:16].replace('T', ' ') }}{% endif %}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-state">No automations scheduled</p>
+            {% endif %}
+        </div>
+
+        <!-- Activity Log -->
+        <div class="card">
+            <h2 class="card-title">Activity</h2>
+            {% if activity %}
+            <div class="activity-feed compact">
+                {% for item in activity %}
+                <div class="activity-item">
+                    <span class="activity-dot
+                        {% if 'created' in item.action %}dot-green
+                        {% elif 'sent' in item.action %}dot-blue
+                        {% elif 'stage' in item.action %}dot-purple
+                        {% elif 'note' in item.action %}dot-yellow
+                        {% else %}dot-gray{% endif %}
+                    "></span>
+                    <div class="activity-content">
+                        <span class="activity-text">{{ item.details or item.action }}</span>
+                        <span class="activity-time">{{ item.timestamp[:16].replace('T', ' ') }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-state">No activity</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
