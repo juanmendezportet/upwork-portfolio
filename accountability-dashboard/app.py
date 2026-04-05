@@ -1,19 +1,16 @@
 """Daily Tracker — Personal Productivity System Demo"""
-import http.server
 import os
-import sys
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
-PORT = 8507
+app = FastAPI()
+
 DIR = os.path.dirname(os.path.abspath(__file__))
 
-class Handler(http.server.SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=DIR, **kwargs)
+app.mount("/static", StaticFiles(directory=DIR), name="static")
 
-if __name__ == "__main__":
-    print(f"Daily Tracker running at http://localhost:{PORT}")
-    with http.server.HTTPServer(("", PORT), Handler) as httpd:
-        try:
-            httpd.serve_forever()
-        except KeyboardInterrupt:
-            print("\nShutting down.")
+
+@app.get("/")
+async def root():
+    return FileResponse(os.path.join(DIR, "index.html"))

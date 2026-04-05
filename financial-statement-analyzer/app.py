@@ -364,7 +364,7 @@ def themed_layout(**kwargs):
                    tickfont=dict(color=th["chart_text"], size=12), title_font=dict(color=th["chart_text"])),
         legend=dict(orientation="h", yanchor="top", y=-0.15, xanchor="center", x=0.5,
                     font=dict(color=th["chart_text"], size=12)),
-        margin=dict(t=50, b=90, l=110, r=40),
+        margin=dict(t=50, b=60, l=60, r=30),
     )
     base.update(kwargs)
     return base
@@ -1441,8 +1441,9 @@ def chart_radar(health: dict):
             angularaxis=dict(gridcolor=th["chart_grid"],
                              tickfont=dict(color=th["text"], size=13)),
         ),
-        height=420,
+        height=380,
         showlegend=False,
+        margin=dict(t=50, b=40, l=40, r=40),
     )
     return fig
 
