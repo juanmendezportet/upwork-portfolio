@@ -1432,18 +1432,18 @@ def chart_radar(health: dict):
         marker=dict(size=8, color=COLORS["blue"]),
     ))
     layout = themed_layout(title="Financial Health Radar")
-    layout["margin"] = dict(t=50, b=40, l=40, r=40)
+    layout["margin"] = dict(t=40, b=30, l=50, r=50)
     fig.update_layout(
         **layout,
         polar=dict(
             bgcolor="rgba(0,0,0,0)",
             radialaxis=dict(visible=True, range=[0, 5], tickvals=[1, 2, 3, 4, 5],
                             gridcolor=th["chart_grid"],
-                            tickfont=dict(color=th["chart_text"], size=11)),
+                            tickfont=dict(color=th["chart_text"], size=10)),
             angularaxis=dict(gridcolor=th["chart_grid"],
-                             tickfont=dict(color=th["text"], size=13)),
+                             tickfont=dict(color=th["text"], size=11)),
         ),
-        height=380,
+        height=340,
         showlegend=False,
     )
     return fig
@@ -1482,8 +1482,8 @@ def chart_gauge(score: float):
     gauge_layout.pop("margin", None)
     fig.update_layout(
         **gauge_layout,
-        height=280,
-        margin=dict(l=30, r=30, t=30, b=10),
+        height=240,
+        margin=dict(l=20, r=20, t=20, b=0),
     )
     return fig
 
