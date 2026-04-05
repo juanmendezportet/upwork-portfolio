@@ -29,7 +29,13 @@ def render(name, request, **kwargs):
     return templates.TemplateResponse(request=request, name=name, context=kwargs)
 
 
-# ─── Twilio Webhook ───────────────���─────────────────────────────
+@app.get("/")
+async def root():
+    """Redirect to admin dashboard."""
+    return RedirectResponse("/admin")
+
+
+# ─── Twilio Webhook ────────────────────────────────────────────
 
 @app.post("/webhook")
 async def twilio_webhook(

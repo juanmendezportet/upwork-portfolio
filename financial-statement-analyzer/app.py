@@ -1431,8 +1431,10 @@ def chart_radar(health: dict):
         fillcolor="rgba(37,99,235,0.15)", line_color=COLORS["blue"], line_width=2.5,
         marker=dict(size=8, color=COLORS["blue"]),
     ))
+    layout = themed_layout(title="Financial Health Radar")
+    layout["margin"] = dict(t=50, b=40, l=40, r=40)
     fig.update_layout(
-        **themed_layout(title="Financial Health Radar"),
+        **layout,
         polar=dict(
             bgcolor="rgba(0,0,0,0)",
             radialaxis=dict(visible=True, range=[0, 5], tickvals=[1, 2, 3, 4, 5],
@@ -1443,7 +1445,6 @@ def chart_radar(health: dict):
         ),
         height=380,
         showlegend=False,
-        margin=dict(t=50, b=40, l=40, r=40),
     )
     return fig
 
