@@ -1601,8 +1601,8 @@ def main():
     )
 
     # Tabs
-    tab_health, tab_overview, tab_profit, tab_liquidity = st.tabs(
-        ["Health Score", "Overview", "Profitability", "Liquidity & Leverage"]
+    tab_overview, tab_profit, tab_liquidity, tab_health = st.tabs(
+        ["Overview", "Profitability", "Liquidity & Leverage", "Health Score"]
     )
 
     # ── Overview Tab ──
