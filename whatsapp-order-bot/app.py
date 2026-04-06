@@ -21,8 +21,12 @@ app = FastAPI(title=f"{BAKERY['name']} Order Bot")
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
-# Initialize database on startup
+# Initialize database on startup + seed if empty
 db.init_db()
+with db.get_db() as _db:
+    if _db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 0:
+        import seed_data
+        seed_data.seed()
 
 
 def render(name, request, **kwargs):

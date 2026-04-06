@@ -21,6 +21,10 @@ app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), na
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
 db.init_db()
+with db.get_db() as _db:
+    if _db.execute("SELECT COUNT(*) FROM leads").fetchone()[0] == 0:
+        import seed_data
+        seed_data.seed()
 
 
 def render(name, request, **kwargs):
