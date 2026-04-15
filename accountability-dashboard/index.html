@@ -57,8 +57,8 @@ body::before {
 .hero-day { font-size: 28px; font-weight: 700; color: #F3F4F6; letter-spacing: -0.5px; }
 .hero-sub { font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 500; margin-top: 2px; letter-spacing: 2.5px; text-transform: uppercase; }
 .hero-badge { padding: 4px 14px; background: rgba(196,146,58,0.15); border: 1px solid rgba(196,146,58,0.25); border-radius: 20px; font-size: 11px; font-weight: 600; color: var(--gold); }
-.stats { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
-.stat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 500; position: relative; }
+.stats { display: flex; gap: 6px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+.stat { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 500; position: relative; white-space: nowrap; }
 .stat-value { font-weight: 700; color: var(--gold); }
 .stat-bar { width: 100%; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 2px; position: absolute; bottom: 3px; left: 0; right: 0; border-radius: 0 0 20px 20px; overflow: hidden; }
 .stat-bar-fill { height: 100%; border-radius: 0 0 20px 20px; }
@@ -99,9 +99,6 @@ body::before {
 .card-body { overflow: hidden; padding: 0 20px; }
 .card.open .card-body, .card.always-open .card-body { padding: 0 20px 18px; }
 
-/* Two-Column */
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-
 /* Checklist */
 .checklist { list-style: none; }
 .checklist li { display: flex; align-items: flex-start; padding: 6px 0; }
@@ -132,105 +129,148 @@ label.done { text-decoration: line-through; color: var(--text-muted); }
 .hl-category:first-child { margin-top: 0; }
 .focus-quote { border-left: 3px solid var(--gold); padding: 10px 14px; margin-bottom: 14px; background: var(--gold-light); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 13px; font-style: italic; color: var(--text-secondary); line-height: 1.6; }
 
-/* Trackers */
-.tracker { padding: 18px 20px; }
-.tracker-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 4px; }
-.tracker-value { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
-.tracker-sub { font-size: 12px; color: var(--text-secondary); }
-.tracker-bar { height: 6px; background: var(--bg-subtle); border-radius: 3px; margin-top: 12px; overflow: hidden; }
-.tracker-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
-.tracker-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
-.tracker-stat { font-size: 11px; color: var(--text-muted); }
-.tracker-stat strong { color: var(--text); font-weight: 700; }
+/* Progress Trackers (2x2 grid) */
+.pt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.pt-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--card-shadow); }
+.pt-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 0; }
+.pt-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); }
+.pt-icon { font-size: 15px; }
+.pt-strip { padding: 10px 16px 4px; display: flex; flex-wrap: wrap; gap: 3px; }
+.pt-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bg-subtle); flex-shrink: 0; }
+.pt-dot.future { opacity: 0.25; }
+.pt-week { padding: 4px 16px 6px; display: flex; align-items: center; gap: 4px; }
+.pt-week-label { font-size: 11px; color: var(--text-muted); margin-right: 4px; }
+.pt-pip { width: 16px; height: 5px; border-radius: 3px; background: var(--bg-subtle); }
+.pt-week-count { font-size: 11px; color: var(--text-secondary); margin-left: 6px; }
+.pt-divider { height: 1px; background: var(--card-border); margin: 4px 16px 0; }
+.pt-brief { padding: 8px 16px 14px; }
+.pt-brief-line { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+.pt-brief-line.pt-brief-first { color: var(--text); font-weight: 600; }
 
-/* Meal Tracker */
+/* Health & Nutrition */
 .meal-tracker-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
 .meal-cal-total { font-size: 28px; font-weight: 800; color: var(--text); line-height: 1; }
 .meal-cal-target { font-size: 13px; color: var(--text-muted); font-weight: 400; }
 .meal-bar { height: 8px; background: var(--bg-subtle); border-radius: 4px; overflow: hidden; margin-bottom: 16px; }
 .meal-bar-fill { height: 100%; border-radius: 4px; background: var(--green); transition: width 0.4s ease; }
 .meal-bar-fill.over { background: var(--coral); }
-.meal-list { list-style: none; }
-.meal-list li { display: flex; align-items: center; padding: 8px 0; gap: 10px; }
-.meal-list li + li { border-top: 1px solid rgba(0,0,0,0.04); }
-.meal-list input[type="checkbox"] { margin-right: 0; }
-.meal-name { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); }
-.meal-name small { font-weight: 400; color: var(--text-secondary); display: block; font-size: 11px; }
-.meal-cal { font-size: 13px; font-weight: 700; color: var(--text-secondary); min-width: 60px; text-align: right; }
-.meal-list input:checked + .meal-name { color: var(--text-muted); text-decoration: line-through; }
-.meal-list input:checked ~ .meal-cal { color: var(--green); }
-
-.macro-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.macro-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
 .macro-item { text-align: center; }
 .macro-item-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 4px; }
 .macro-item-bar { height: 6px; background: var(--bg-subtle); border-radius: 3px; overflow: hidden; margin-bottom: 3px; }
 .macro-item-fill { height: 100%; border-radius: 3px; background: var(--gold); transition: width 0.4s ease; }
 .macro-item-value { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
 
-/* Heatmap */
-.heatmap { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.05); }
-.heatmap-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; }
-.heatmap-grid { display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column; grid-auto-columns: 10px; gap: 2px; width: max-content; margin: 0 auto; }
+/* Meal slots */
+.meal-slots { list-style: none; }
+.meal-slot { display: flex; align-items: center; padding: 8px 0; gap: 10px; }
+.meal-slot + .meal-slot { border-top: 1px solid rgba(0,0,0,0.04); }
+.meal-slot-time { font-size: 11px; font-weight: 700; color: var(--text-muted); min-width: 52px; }
+.meal-slot-items { flex: 1; }
+.meal-slot-item { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+.meal-slot-item-name { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); }
+.meal-slot-item-cal { font-size: 12px; font-weight: 600; color: var(--text-secondary); min-width: 50px; text-align: right; }
+.meal-slot-item-remove { font-size: 11px; color: var(--text-muted); cursor: pointer; border: none; background: none; padding: 0 4px; opacity: 0; transition: opacity 0.15s; }
+.meal-slot-item:hover .meal-slot-item-remove { opacity: 1; }
+.meal-slot-item-remove:hover { color: var(--coral); }
+.meal-slot-add { font-size: 12px; color: var(--gold); cursor: pointer; border: none; background: none; padding: 4px 0; font-weight: 600; }
+.meal-slot-add:hover { text-decoration: underline; }
+.meal-slot-suggested { font-size: 11px; color: var(--text-muted); font-style: italic; cursor: pointer; padding: 2px 0; }
+.meal-slot-suggested:hover { color: var(--gold); }
+
+/* Food search */
+.food-search-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 100; }
+.food-search-overlay.visible { display: flex; align-items: flex-end; justify-content: center; }
+.food-search-panel { background: var(--card); border-radius: 16px 16px 0 0; width: 100%; max-width: 500px; max-height: 70vh; display: flex; flex-direction: column; }
+.food-search-header { padding: 16px; border-bottom: 1px solid var(--card-border); }
+.food-search-input { width: 100%; padding: 10px 14px; border: 2px solid var(--card-border); border-radius: 10px; font-size: 14px; font-family: inherit; outline: none; }
+.food-search-input:focus { border-color: var(--gold); }
+.food-search-results { flex: 1; overflow-y: auto; padding: 0 16px; }
+.food-search-item { display: flex; align-items: center; padding: 10px 0; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.04); }
+.food-search-item:hover { background: var(--bg); margin: 0 -16px; padding: 10px 16px; }
+.food-search-item-info { flex: 1; }
+.food-search-item-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.food-search-item-serving { font-size: 11px; color: var(--text-muted); }
+.food-search-item-macros { font-size: 11px; color: var(--text-secondary); }
+.food-search-add-new { padding: 12px 16px; border-top: 1px solid var(--card-border); }
+.food-search-add-btn { width: 100%; padding: 10px; background: var(--gold); color: white; border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.food-qty-ctrl { display: flex; align-items: center; gap: 2px; }
+.food-qty-ctrl button { width: 24px; height: 24px; border: 1px solid var(--card-border); border-radius: 50%; background: var(--card); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; }
+.food-qty-ctrl button:hover { border-color: var(--gold); color: var(--gold); }
+.food-qty-val { min-width: 18px; text-align: center; font-weight: 700; font-size: 13px; color: var(--text-muted); }
+.food-search-item.in-cart { background: var(--gold-light); margin: 0 -16px; padding: 10px 16px; }
+.food-search-item.in-cart .food-qty-val { color: var(--gold); }
+.food-cart-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-top: 2px solid var(--gold); background: var(--gold-light); font-size: 13px; font-weight: 600; color: var(--text); }
+.food-cart-log { padding: 6px 20px; background: var(--gold); color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+/* GitHub-style heatmaps */
+.health-heatmaps { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.05); }
+.heatmap-section { margin-bottom: 14px; }
+.heatmap-section:last-child { margin-bottom: 0; }
+.heatmap-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.heatmap-scroll { overflow-x: auto; padding-bottom: 4px; }
+.heatmap-grid { display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column; grid-auto-columns: 10px; gap: 2px; width: max-content; }
 .hm-day { width: 10px; height: 10px; border-radius: 2px; background: var(--bg-subtle); }
 .hm-day.run { background: var(--green); }
 .hm-day.gym { background: var(--blue); }
-.hm-day.both { background: var(--gold); }
+.hm-day.other-activity { background: var(--coral); }
+.hm-day.nutrition-great { background: #8B5CF6; }
+.hm-day.nutrition-good { background: #14B8A6; }
+.hm-day.nutrition-decent { background: var(--amber); }
+.hm-day.nutrition-poor { background: #FCA5A5; }
 .hm-day.today-marker { outline: 2px solid var(--gold); outline-offset: 1px; }
-.heatmap-legend { display: flex; justify-content: center; gap: 14px; margin-top: 8px; font-size: 10px; color: var(--text-muted); }
+.hm-day.future { opacity: 0.25; }
+.heatmap-legend { display: flex; justify-content: center; gap: 14px; margin-top: 6px; font-size: 10px; color: var(--text-muted); }
 .heatmap-legend span { display: flex; align-items: center; gap: 4px; }
 .legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+/* Fitness logger */
+.fitness-log { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.05); }
+.fitness-log-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.fitness-log-card { background: var(--bg); border-radius: var(--radius-sm); padding: 10px 12px; transition: all 0.2s; }
+.fitness-log-card.logged { background: var(--green-light); border: 1px solid rgba(5,150,105,0.15); }
+.flc-header { display: flex; align-items: center; gap: 6px; }
+.flc-icon { font-size: 16px; }
+.flc-label { font-size: 12px; font-weight: 700; color: var(--text); flex: 1; }
+.flc-action { padding: 3px 12px; border: 1.5px solid var(--card-border); border-radius: 8px; background: var(--card); font-size: 11px; font-weight: 600; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; }
+.flc-action:hover { border-color: var(--gold); color: var(--gold); }
+.flc-action.done { border-color: var(--green); color: var(--green); background: transparent; pointer-events: none; }
+.flc-detail { font-size: 11px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+.flc-detail:empty { display: none; }
+.flc-form { margin-top: 8px; }
+.fitness-logger-field { margin-bottom: 8px; }
+.fitness-logger-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 4px; }
+.fitness-logger-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.fitness-logger-pill { padding: 4px 10px; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card); font-size: 10px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; }
+.fitness-logger-pill:hover { border-color: var(--gold); color: var(--gold); }
+.fitness-logger-pill.selected { background: var(--gold); color: white; border-color: var(--gold); }
+.fitness-logger-input { width: 100%; padding: 5px 8px; border: 1px solid var(--card-border); border-radius: 6px; font-size: 11px; font-family: inherit; outline: none; box-sizing: border-box; }
+.fitness-logger-input:focus { border-color: var(--gold); }
+.fitness-logger-save { padding: 5px 16px; background: var(--gold); color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; margin-top: 2px; }
 
 /* Action Board */
 .action-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ab-project { padding: 16px 18px; background: var(--bg); border-radius: var(--radius-sm); }
-.ab-project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.ab-project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .ab-project-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text); }
 .ab-project-count { font-size: 10px; font-weight: 600; color: var(--text-muted); }
 .ab-project-bar { height: 4px; background: rgba(0,0,0,0.06); border-radius: 2px; overflow: hidden; margin-bottom: 10px; }
 .ab-project-fill { height: 100%; border-radius: 2px; background: var(--gold); transition: width 0.4s ease; }
 .ab-checklist { list-style: none; }
-.ab-checklist li { display: flex; align-items: flex-start; padding: 4px 0; }
+.ab-checklist li { display: flex; align-items: flex-start; padding: 5px 0; position: relative; }
 .ab-checklist li + li { border-top: 1px solid rgba(0,0,0,0.03); }
-.ab-checklist input[type="checkbox"] { width: 16px; height: 16px; margin-right: 8px; margin-top: 2px; }
+.ab-checklist input[type="checkbox"] { width: 16px; height: 16px; margin-right: 8px; margin-top: 2px; flex-shrink: 0; }
 .ab-checklist label { font-size: 12px; line-height: 1.45; flex: 1; cursor: pointer; color: var(--text-secondary); }
 .ab-checklist label.done { text-decoration: line-through; color: var(--text-muted); }
 .ab-source { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; flex-shrink: 0; margin-top: 6px; }
 .ab-source.claude { background: var(--blue); }
 .ab-source.manual { background: var(--gold); }
-.ab-stale-badge { font-size: 9px; color: var(--coral); font-weight: 600; margin-left: 4px; }
-.ab-waitlist-hint { font-size: 10px; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+.ab-carry-badge { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--amber); background: var(--amber-light); padding: 1px 5px; border-radius: 4px; margin-left: 4px; vertical-align: middle; }
 
-@media (max-width: 600px) {
-  .action-board { grid-template-columns: 1fr; }
-}
-
-/* Today / Upcoming */
-.today-list { list-style: none; }
-.today-list li { padding: 5px 0; font-size: 13px; display: flex; align-items: center; gap: 8px; }
-.today-list li + li { border-top: 1px solid rgba(0,0,0,0.03); }
-.event-time { font-weight: 700; color: var(--text); font-size: 12px; min-width: 60px; }
-
-/* Fitness Forms */
-.fitness-form { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-.fitness-form.visible { max-height: 200px; }
-.ff-card { background: var(--bg); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 6px; }
-.ff-question { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-.ff-options { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
-.ff-options button { padding: 4px 12px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card); font-size: 11px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; }
-.ff-options button.selected { background: var(--gold); color: white; border-color: var(--gold); }
-.ff-input { display: block; width: 100%; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 8px; font-size: 12px; margin-bottom: 6px; outline: none; font-family: inherit; }
-.ff-input:focus { border-color: var(--gold); }
-.ff-save { padding: 5px 16px; background: var(--gold); color: white; border: none; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
-.ff-saved { text-align: center; color: var(--green); font-weight: 600; font-size: 13px; }
-
-/* Undo Toast */
-.undo-toast { position: fixed; bottom: -80px; left: 50%; transform: translateX(-50%); background: #1F2937; color: #F9FAFB; padding: 12px 20px; border-radius: 12px; font-size: 13px; display: flex; align-items: center; gap: 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: bottom 0.35s ease; z-index: 999; }
-.undo-toast.visible { bottom: 28px; }
-.toast-text { flex: 1; font-weight: 500; }
-.toast-countdown { background: rgba(255,255,255,0.12); padding: 2px 10px; border-radius: 8px; font-weight: 700; font-size: 14px; min-width: 32px; text-align: center; }
-.toast-undo { padding: 4px 14px; background: var(--gold); border: none; border-radius: 8px; color: white; font-weight: 700; font-size: 12px; cursor: pointer; }
-
-/* Question of the Day */
+/* QOTD */
+.qotd-tab { padding: 6px 14px; border: 1.5px solid var(--card-border); border-radius: 8px; background: var(--card); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text-muted); transition: all 0.15s; }
+.qotd-tab:hover { border-color: var(--tab-accent, var(--gold)); color: var(--tab-accent, var(--gold)); }
+.qotd-tab-active { border-color: var(--tab-accent, var(--gold)); background: var(--tab-accent-bg, var(--gold-light)); color: var(--tab-accent, var(--gold)); }
 .qotd-options { display: flex; gap: 8px; flex-wrap: wrap; }
 .qotd-btn { padding: 8px 18px; border: 2px solid var(--card-border); border-radius: 10px; background: var(--card); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text); transition: all 0.15s; }
 .qotd-btn:hover { border-color: var(--indigo); color: var(--indigo); }
@@ -238,51 +278,21 @@ label.done { text-decoration: line-through; color: var(--text-muted); }
 .qotd-btn.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
 .qotd-btn.wrong { border-color: var(--coral); background: var(--coral-light); color: var(--coral); }
 
-/* Meal swap */
-.meal-swap-btn { font-size: 10px; color: var(--text-muted); cursor: pointer; border: none; background: none; padding: 2px 6px; border-radius: 4px; }
-.meal-swap-btn:hover { background: var(--bg); color: var(--text-secondary); }
-.meal-swap-form { display: none; padding: 8px 12px; background: var(--bg); border-radius: var(--radius-sm); margin: 6px 0 2px 28px; }
-.meal-swap-form.visible { display: block; }
-.meal-swap-form input { width: 100%; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 8px; font-size: 12px; font-family: inherit; outline: none; margin-bottom: 6px; }
-.meal-swap-form input:focus { border-color: var(--gold); }
-.meal-swap-form .swap-presets { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
-.meal-swap-form .swap-preset { font-size: 10px; padding: 3px 8px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card); cursor: pointer; color: var(--text-secondary); }
-.meal-swap-form .swap-preset:hover { border-color: var(--gold); color: var(--gold); }
-.meal-swap-save { padding: 4px 12px; background: var(--gold); color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
-
-/* Swap Picker (Build Your Plate) */
-.swap-picker { max-height: 280px; overflow-y: auto; margin-bottom: 8px; }
-.swap-group-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin: 10px 0 4px; }
-.swap-group-label:first-child { margin-top: 0; }
-.swap-item { display: flex; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.03); }
-.swap-item-name { flex: 1; font-size: 12px; font-weight: 500; }
-.swap-item-unit { font-weight: 400; color: var(--text-muted); font-size: 10px; }
-.swap-item-cal { font-size: 11px; color: var(--text-muted); min-width: 55px; text-align: right; margin-right: 10px; }
-.swap-qty { display: flex; align-items: center; gap: 3px; }
-.swap-qty button { width: 22px; height: 22px; border: 1px solid var(--card-border); border-radius: 50%; background: var(--card); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; line-height: 1; }
-.swap-qty button:hover { border-color: var(--gold); color: var(--gold); }
-.swap-qty-val { min-width: 18px; text-align: center; font-weight: 700; font-size: 13px; color: var(--text-muted); }
-.swap-qty-val.active { color: var(--gold); }
-.swap-totals { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(0,0,0,0.08); margin-top: 6px; font-size: 11px; color: var(--text-secondary); flex-wrap: wrap; }
-.swap-totals strong { color: var(--text); font-weight: 800; }
-.swap-custom-toggle { font-size: 10px; color: var(--text-muted); cursor: pointer; border: none; background: none; text-decoration: underline; margin-top: 4px; }
-.swap-custom-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,0.04); }
-.swap-custom-row input { width: 100%; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 8px; font-size: 12px; font-family: inherit; outline: none; margin-bottom: 6px; }
-.swap-custom-row input:focus { border-color: var(--gold); }
-
-/* Nutrition streak */
-.nutrition-streak { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg); border-radius: var(--radius-sm); margin-bottom: 14px; }
-.streak-fire { font-size: 20px; }
-.streak-sub { font-size: 11px; color: var(--text-secondary); }
-.streak-text { font-size: 13px; font-weight: 600; color: var(--text); }
+/* Today / Upcoming */
+.today-list { list-style: none; }
+.today-list li { padding: 5px 0; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.today-list li + li { border-top: 1px solid rgba(0,0,0,0.03); }
+.event-time { font-weight: 700; color: var(--text); font-size: 12px; min-width: 60px; }
 
 @media (max-width: 600px) {
-  .two-col { grid-template-columns: 1fr; }
-  .macro-bars { grid-template-columns: repeat(2, 1fr); }
+  .goals-row { grid-template-columns: 1fr; }
   .action-board { grid-template-columns: 1fr; }
+  .macro-bars { grid-template-columns: repeat(2, 1fr); }
+  .food-search-panel { max-height: 85vh; }
+  .pt-grid { grid-template-columns: 1fr; }
+  .fitness-log-row { grid-template-columns: 1fr; }
 }
 
-/* Loading state */
 .loading { display: flex; align-items: center; justify-content: center; min-height: 60vh; }
 .loading-text { font-size: 14px; color: var(--text-muted); font-weight: 500; }
 </style>
@@ -292,230 +302,239 @@ label.done { text-decoration: line-through; color: var(--text-muted); }
   <div class="loading"><div class="loading-text">Loading Daily Tracker&hellip;</div></div>
 </div>
 
-<!-- UNDO TOAST -->
-<div class="undo-toast" id="undo-toast">
-  <span class="toast-text"></span>
-  <span class="toast-countdown" id="countdown">5</span>
-  <button class="toast-undo" id="undo-btn">Undo</button>
-</div>
-
 <script>
-const STORAGE_KEY = 'daily-tracker-state';
+const STORAGE_KEY = 'daily-tracker-v2';
 let DATA = null;
 let BRIEF_DATE = '';
 let MEAL_TARGETS = {};
-let MEAL_FIBER = {};
-let SUBSTITUTE_ITEMS = {};
-let QOTD_CORRECT = '';
-let QOTD_TOPIC = '';
+let QOTD_DATA = {};
+let LOGGED_MEALS = {};
+let ACTIVE_SLOT = null;
+let CART = [];
 
-// ===== EMBEDDED DATA =====
-const EMBEDDED_DATA = {
-  "date": "2026-04-04",
-  "dayLabel": "Saturday, April 4",
+// ===== FOOD DATABASE =====
+const FOOD_DB = {
+  'banana': { name: 'Banana', serving: '1 medium', cal: 105, p: 1, c: 27, f: 0, fiber: 3 },
+  'eggs-3': { name: 'Eggs (3 whole)', serving: '3 large', cal: 215, p: 18, c: 2, f: 15, fiber: 0 },
+  'oatmeal': { name: 'Oatmeal', serving: '1 cup cooked', cal: 154, p: 6, c: 27, f: 3, fiber: 4 },
+  'chicken-breast': { name: 'Chicken Breast', serving: '6 oz', cal: 280, p: 52, c: 0, f: 6, fiber: 0 },
+  'rice-white': { name: 'White Rice', serving: '1 cup cooked', cal: 206, p: 4, c: 45, f: 0, fiber: 1 },
+  'whey-shake': { name: 'Whey Protein Shake', serving: '2 scoops + milk', cal: 320, p: 50, c: 12, f: 6, fiber: 0 },
+  'salmon': { name: 'Salmon Fillet', serving: '6 oz', cal: 350, p: 40, c: 0, f: 20, fiber: 0 },
+  'sweet-potato': { name: 'Sweet Potato', serving: '1 medium', cal: 103, p: 2, c: 24, f: 0, fiber: 4 },
+  'avocado': { name: 'Avocado', serving: '1/2 medium', cal: 120, p: 2, c: 6, f: 11, fiber: 5 },
+  'greek-yogurt': { name: 'Greek Yogurt', serving: '1 cup', cal: 130, p: 22, c: 8, f: 0, fiber: 0 },
+  'almonds': { name: 'Almonds', serving: '1 oz', cal: 164, p: 6, c: 6, f: 14, fiber: 4 },
+  'broccoli': { name: 'Broccoli', serving: '1 cup', cal: 55, p: 4, c: 11, f: 1, fiber: 5 },
+  'turkey-breast': { name: 'Turkey Breast', serving: '6 oz', cal: 190, p: 42, c: 0, f: 2, fiber: 0 },
+  'brown-rice': { name: 'Brown Rice', serving: '1 cup cooked', cal: 216, p: 5, c: 45, f: 2, fiber: 4 },
+  'mixed-berries': { name: 'Mixed Berries', serving: '1 cup', cal: 70, p: 1, c: 17, f: 0, fiber: 4 },
+  'coffee': { name: 'Black Coffee', serving: '1 cup', cal: 5, p: 0, c: 0, f: 0, fiber: 0 },
+  'pasta': { name: 'Whole Wheat Pasta', serving: '1 cup cooked', cal: 174, p: 8, c: 37, f: 1, fiber: 6 },
+  'mozzarella': { name: 'Mozzarella', serving: '2 oz', cal: 140, p: 12, c: 2, f: 10, fiber: 0 }
+};
+
+// ===== DEMO DATA =====
+const DATA_EMBEDDED = {
+  "date": "2026-04-15",
+  "dayLabel": "Wednesday, April 15",
   "year": "2026",
-  "badge": "PMP Week 8",
-  "note": null,
-  "focus_quote": "PMP practice score dropped to 68% \u2014 below the 75% target. Focus on Earned Value Management today. Half-marathon is 8 weeks out \u2014 don't skip the long run tomorrow. MBA case deadline Tuesday \u2014 read Blue Apron case tonight.",
+  "badge": "CFA Week 8",
+  "focus_quote": "CFA pace needs 2.1 modules/week to hit November target \u2014 lock in Module 19 today. Freelance pipeline at 4/10 proposals. Emergency fund hit 85% last month \u2014 stay disciplined.",
   "hero": {
     "stats": {
-      "income": {"current": 95, "target": 150, "unit": "K", "pct": 63},
-      "cfa": {"current": 12, "target": 48, "pct": 25},
-      "weight": {"current": 165, "target": 155, "pct": 65},
+      "income": { "current": 95, "target": 150 },
+      "cfa": { "current": 18, "target": 48 },
+      "weight": { "current": 168, "target": 155 },
       "gpa": 3.67,
-      "nutrition_streak": 4
+      "nutrition": { "this_month": 11, "days_elapsed": 15, "days_in_month": 30 }
     }
   },
   "qotd": {
-    "topic": "Product Management",
-    "question": "When prioritizing features using the RICE framework, what does the 'I' stand for?",
-    "options": [
-      {"key": "a", "text": "A) Implementation cost"},
-      {"key": "b", "text": "B) Impact"},
-      {"key": "c", "text": "C) Integration complexity"}
-    ],
-    "correctAnswer": "b",
-    "explanation": "RICE stands for <strong>Reach, Impact, Confidence, and Effort</strong>. Impact measures how much a feature contributes to the goal on a per-user basis, typically scored 0.25x to 3x. It's the most subjective component but often the most important \u2014 a high-reach, low-impact feature wastes resources."
+    "cfa": {
+      "topic": "CFA - Portfolio Management",
+      "question": "A project manager identifies a risk with a 30% probability and a potential $50,000 impact. What is the Expected Monetary Value (EMV) of this risk?",
+      "options": [
+        { "key": "a", "text": "A) $50,000" },
+        { "key": "b", "text": "B) $15,000" },
+        { "key": "c", "text": "C) $35,000" }
+      ],
+      "correctAnswer": "b",
+      "correct_label": "$15,000 EMV",
+      "explanation": "EMV = Probability \u00d7 Impact = 0.30 \u00d7 $50,000 = $15,000. EMV quantifies risk exposure by weighting financial impact by its likelihood. Option A ignores probability entirely, and Option C subtracts probability from impact which is not how EMV works."
+    },
+    "reflect": {
+      "topic": "Mental Models \u2014 Second-Order Thinking",
+      "question": "Howard Marks argues first-level thinking says 'this is a good company, let's buy the stock' while second-level thinking adds layers. Which best captures the CORE distinction?",
+      "options": [
+        { "key": "a", "text": "A) Second-level thinking requires more data and better analytical tools" },
+        { "key": "b", "text": "B) Second-level thinking asks what's already priced in, making consensus itself the variable" },
+        { "key": "c", "text": "C) Second-level thinking is slower and more deliberate, reducing emotional bias" }
+      ],
+      "correctAnswer": "b",
+      "correct_label": "Analyzing consensus as the variable",
+      "explanation": "Marks' key insight is that markets are a game against other players. Being right isn't enough \u2014 you need to be right AND different from the consensus. Option A confuses depth of analysis with level of thinking. Option C describes Kahneman's System 2, not Marks' framework."
+    }
   },
   "hitList": [
-    {"id": "hl-0", "label": "Morning run \u2014 5K tempo", "detail": "~6:30 AM, target pace 8:30/mi", "category": "Health & Fitness", "tag": "fitness", "tagGoal": "g3", "fitness": "run", "overdueBadge": null, "reminderName": null, "reminderList": null},
-    {"id": "hl-1", "label": "Log all meals today", "detail": "Streak at 4 \u2014 keep building", "category": "Health & Fitness", "tag": "nutrition", "tagGoal": "g3", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
-    {"id": "hl-2", "label": "PMP Module 7: Risk Management \u2014 Part 2", "detail": "Lessons 7.04\u20137.06 (~25 min). Overdue from Wednesday.", "category": "Certification", "tag": "pmp", "tagGoal": "g2", "fitness": null, "overdueBadge": "2 days overdue", "reminderName": null, "reminderList": null},
-    {"id": "hl-3", "label": "PMP Practice: Earned Value Management", "detail": "15 questions, focus on CPI/SPI calculations", "category": "Certification", "tag": "pmp", "tagGoal": "g2", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
-    {"id": "hl-4", "label": "Read MBA case: Blue Apron Operations", "detail": "Operations Management class Tuesday \u2014 2 days to prep", "category": "Education", "tag": "mba", "tagGoal": "g2", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
-    {"id": "hl-5", "label": "Update product roadmap \u2014 Q3 ML features", "detail": "Add prioritization scores before Monday standup", "category": "Work", "tag": "work", "tagGoal": "g1", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
-    {"id": "hl-6", "label": "Transfer $500 to savings", "detail": "Monthly auto-transfer \u2014 verify it posted", "category": "Financial", "tag": "finance", "tagGoal": "g1", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null},
-    {"id": "hl-7", "label": "Call mom \u2014 weekly check-in", "detail": "Sunday tradition, but she's traveling tomorrow", "category": "Personal", "tag": "personal", "tagGoal": "g1", "fitness": null, "overdueBadge": null, "reminderName": null, "reminderList": null}
+    { "id": "hl-0", "label": "Gym \u2014 Push Day (Chest + Shoulders)", "detail": "6:30 AM", "detailType": "time", "category": "Health & Fitness", "tag": "fitness", "tagGoal": "g3" },
+    { "id": "hl-1", "label": "CFA Module 19 \u2014 Fixed Income Valuation", "detail": "Due Apr 13 \u00b7 2 days overdue", "detailType": "deadline", "category": "Certification", "tag": "cfa", "tagGoal": "g2", "overdueBadge": "2 days overdue" },
+    { "id": "hl-2", "label": "MBA: Read Blue Apron Operations Case", "detail": "Operations class Thursday", "detailType": "deadline", "category": "Education", "tag": "mba", "tagGoal": "g2" },
+    { "id": "hl-3", "label": "Review Meridian Q1 Revenue Model", "detail": "Sarah needs feedback by EOD", "detailType": "note", "category": "Work", "tag": "work", "tagGoal": "g1" },
+    { "id": "hl-4", "label": "Send 2 Freelance Proposals", "detail": "4 / 10 this week", "detailType": "count", "category": "Personal", "tag": "freelance", "tagGoal": "g1" },
+    { "id": "hl-5", "label": "Log all meals today", "detail": "11-day on-plan streak", "detailType": "note", "category": "Health & Fitness", "tag": "nutrition", "tagGoal": "g3" }
   ],
   "actionBoard": {
-    "Product (Work)": [
-      {"id": "ab-w-0", "threadId": "w-0", "text": "Finalize ML feature spec \u2014 stakeholder review Monday", "source": "claude"},
-      {"id": "ab-w-1", "threadId": "w-1", "text": "Review Q2 metrics dashboard with analytics team", "source": "claude"},
-      {"id": "ab-w-2", "threadId": "w-2", "text": "Draft user research plan for checkout redesign", "source": "claude"},
-      {"id": "ab-w-3", "threadId": "w-3", "text": "Schedule 1:1 with eng lead re: API migration timeline", "source": "claude"},
-      {"id": "ab-w-4", "threadId": "w-4", "text": "Prepare sprint retro deck \u2014 include velocity trends", "source": "manual"}
+    "Consulting": [
+      { "id": "ab-c-0", "text": "Finalize Meridian Q1 revenue model", "source": "claude", "carryOver": true },
+      { "id": "ab-c-1", "text": "Draft capabilities one-pager for BD outreach", "source": "claude" },
+      { "id": "ab-c-2", "text": "Design client intake process template", "source": "claude" },
+      { "id": "ab-c-3", "text": "Review project tracker improvements doc", "source": "manual" }
     ],
-    "MBA Program": [
-      {"id": "ab-m-0", "threadId": "m-0", "text": "Blue Apron case write-up (Operations, due Tue)", "source": "claude"},
-      {"id": "ab-m-1", "threadId": "m-1", "text": "Group project: Market entry strategy presentation (Apr 12)", "source": "claude"},
-      {"id": "ab-m-2", "threadId": "m-2", "text": "Read Chapter 8: Supply Chain Analytics", "source": "claude"},
-      {"id": "ab-m-3", "threadId": "m-3", "text": "Register for Fall electives by Apr 15", "source": "claude"},
-      {"id": "ab-m-4", "threadId": "m-4", "text": "Study group Wednesday \u2014 review midterm topics", "source": "manual"}
+    "Investments": [
+      { "id": "ab-i-0", "text": "Prepare Q1 portfolio summary for partners", "source": "claude" },
+      { "id": "ab-i-1", "text": "Review NovaTech due diligence checklist", "source": "claude" },
+      { "id": "ab-i-2", "text": "Update fund cash flow tracker", "source": "claude", "carryOver": true }
     ],
-    "PMP Certification": [
-      {"id": "ab-p-0", "threadId": "p-0", "text": "Module 7: Risk Management \u2014 2 lessons remaining", "source": "claude"},
-      {"id": "ab-p-1", "threadId": "p-1", "text": "Practice exam #3 (target: 75%+)", "source": "claude"},
-      {"id": "ab-p-2", "threadId": "p-2", "text": "Review weak areas: Earned Value Management", "source": "claude"},
-      {"id": "ab-p-3", "threadId": "p-3", "text": "Flashcards: ITTO inputs/outputs for Planning processes", "source": "claude"},
-      {"id": "ab-p-4", "threadId": "p-4", "text": "Schedule mock exam with study group \u2014 aim for next Saturday", "source": "manual"}
+    "Education": [
+      { "id": "ab-e-0", "text": "Blue Apron case write-up (Operations, Thu)", "source": "claude" },
+      { "id": "ab-e-1", "text": "Prepare case competition pitch deck outline", "source": "claude" },
+      { "id": "ab-e-2", "text": "Review midterm feedback \u2014 participation strategy", "source": "claude", "carryOver": true }
     ],
     "Personal": [
-      {"id": "ab-pr-0", "threadId": "pr-0", "text": "Half-marathon training \u2014 Week 8 of 16 (long run 10mi Sun)", "source": "manual"},
-      {"id": "ab-pr-1", "threadId": "pr-1", "text": "Review IBKR portfolio allocation \u2014 rebalance if >5% drift", "source": "claude"},
-      {"id": "ab-pr-2", "threadId": "pr-2", "text": "Meal prep Sunday \u2014 batch cook chicken + rice + veggies", "source": "claude"},
-      {"id": "ab-pr-3", "threadId": "pr-3", "text": "Book dentist appointment \u2014 overdue 2 months", "source": "claude"},
-      {"id": "ab-pr-4", "threadId": "pr-4", "text": "Research new running shoes \u2014 current pair at 400mi", "source": "claude"}
+      { "id": "ab-p-0", "text": "Send 10 freelance proposals this week (4 done)", "source": "claude" },
+      { "id": "ab-p-1", "text": "Finalize DCF calculator for freelance portfolio", "source": "claude", "carryOver": true },
+      { "id": "ab-p-2", "text": "Review April budget vs. spending cap", "source": "claude" },
+      { "id": "ab-p-3", "text": "Schedule dentist appointment", "source": "manual" }
     ]
+  },
+  "monthlyContext": {
+    "Consulting": ["Meridian Q1: revenue model in review", "BD outreach: capabilities doc drafting", "Client intake: process template queued"],
+    "Investments": ["Q1 partner summary due this week", "NovaTech DD in progress", "Cash flow tracker needs update"],
+    "Education": ["GPA 3.67 \u00b7 Semester 3", "Next class: Operations \u2014 Blue Apron (Thu)"],
+    "Personal": ["Freelance: 4/10 proposals sent \u00b7 1 gig active", "Budget: on track vs. monthly cap", "Emergency fund: 85% funded"]
   },
   "meals": {
-    "targets": {"cal": 2200, "p": 165, "c": 250, "f": 75, "fiber": 30},
+    "targets": { "cal": 2400, "p": 180, "c": 270, "f": 75, "fiber": 35 },
     "items": [
-      {"id": "meal-0", "name": "Pre-run Banana + Coffee", "time": "6:15 AM", "cal": 120, "p": 2, "c": 28, "f": 1, "fiber": 3},
-      {"id": "meal-1", "name": "Egg White Omelette + Whole Wheat Toast", "time": "8:00 AM", "cal": 320, "p": 28, "c": 30, "f": 8, "fiber": 3},
-      {"id": "meal-2", "name": "Grilled Chicken Salad + Quinoa", "time": "12:30 PM", "cal": 450, "p": 42, "c": 25, "f": 20, "fiber": 6},
-      {"id": "meal-3", "name": "Protein Shake + Oats + Berries", "time": "3:30 PM", "cal": 380, "p": 35, "c": 45, "f": 8, "fiber": 5},
-      {"id": "meal-4", "name": "Salmon + Brown Rice + Roasted Veggies", "time": "7:00 PM", "cal": 550, "p": 40, "c": 55, "f": 18, "fiber": 7},
-      {"id": "meal-5", "name": "Greek Yogurt + Mixed Berries", "time": "9:00 PM", "cal": 180, "p": 18, "c": 22, "f": 4, "fiber": 3}
+      { "id": "slot-0", "name": "Banana + Coffee", "time": "6:30 AM", "cal": 110, "p": 1, "c": 27, "f": 0, "fiber": 3 },
+      { "id": "slot-1", "name": "Eggs + Avocado Toast", "time": "8:00 AM", "cal": 380, "p": 22, "c": 28, "f": 22, "fiber": 6 },
+      { "id": "slot-2", "name": "Oats + Banana + Whey", "time": "10:30 AM", "cal": 420, "p": 38, "c": 56, "f": 8, "fiber": 7 },
+      { "id": "slot-3", "name": "Chicken + Rice + Broccoli", "time": "1:00 PM", "cal": 540, "p": 56, "c": 56, "f": 7, "fiber": 6 },
+      { "id": "slot-4", "name": "Whey Protein Shake", "time": "4:30 PM", "cal": 320, "p": 50, "c": 12, "f": 6, "fiber": 0 },
+      { "id": "slot-5", "name": "Salmon + Sweet Potato + Veggies", "time": "7:00 PM", "cal": 508, "p": 46, "c": 35, "f": 21, "fiber": 9 }
     ]
-  },
-  "mealTargets": {"cal": 2200, "p": 165, "c": 250, "f": 75, "fiber": 30},
-  "substituteItems": {},
-  "trackers": {
-    "cfa": {
-      "title": "PMP Certification",
-      "current": "Risk Management \u2014 Module 7",
-      "detail": "12 of 48 modules complete",
-      "barPct": 25,
-      "barColor": "#3B82F6",
-      "borderColor": "#3B82F6",
-      "stats": [
-        {"label": "Weeks to Exam", "value": "24"},
-        {"label": "Pace Needed", "value": "1.5/wk"},
-        {"label": "Practice Score", "value": "72%"},
-        {"label": "Weak Area", "value": "EVM"}
-      ],
-      "next": "Module 8: Quality Management starts Monday"
-    },
-    "mba": {
-      "title": "MBA \u2014 Part-Time Evening",
-      "current": "Operations Mgmt + Strategy",
-      "detailHtml": "Next class: <strong>Tue Apr 7</strong> \u2014 Operations Management<br>Case due: Blue Apron Operations Analysis",
-      "barPct": 50,
-      "barColor": "#6366F1",
-      "borderColor": "#6366F1",
-      "stats": [
-        {"label": "GPA", "value": "3.67"},
-        {"label": "Next Class", "value": "Tue 6PM"},
-        {"label": "Cases Due", "value": "2 this week"},
-        {"label": "Graduation", "value": "Dec 2027"}
-      ],
-      "warning": "Midterm exam \u2014 Operations Management, Apr 14 (10 days)"
-    }
   },
   "schedule": {
     "today": [
-      {"time": "6:30 AM", "text": "Morning run \u2014 5K tempo"},
-      {"time": "10:00 AM", "text": "Product team standup"},
-      {"time": "2:00 PM", "text": "1:1 with VP Product"}
+      { "time": "6:30 AM", "text": "Gym \u2014 Push Day" },
+      { "time": "10:00 AM", "text": "Client standup \u2014 Meridian" },
+      { "time": "2:00 PM", "text": "1:1 with Sarah (project review)" }
+    ],
+    "tomorrow": [
+      { "time": "7:00 AM", "text": "Morning run \u2014 5K tempo" },
+      { "time": "7:00 PM", "text": "CFA study group" }
     ],
     "upcoming": [
-      {"date": "Apr 5", "text": "Long run \u2014 10 miles (half-marathon training)"},
-      {"date": "Apr 7", "text": "MBA: Operations Management (6 PM)"},
-      {"date": "Apr 7", "text": "Sprint planning (10 AM)"},
-      {"date": "Apr 8", "text": "PMP study group (7 PM)"},
-      {"date": "Apr 9", "text": "MBA: Strategy (6 PM)"},
-      {"date": "Apr 14", "text": "Operations Management Midterm"},
-      {"date": "Apr 15", "text": "MBA elective registration deadline"}
+      { "date": "Apr 17", "text": "MBA: Operations Management (6 PM)" },
+      { "date": "Apr 19", "text": "Long run \u2014 10K" },
+      { "date": "Apr 22", "text": "CFA Module 20 due" },
+      { "date": "Apr 24", "text": "MBA: Strategy (6 PM)" },
+      { "date": "May 1", "text": "Q1 partner report deadline" }
     ]
   },
   "inbox": {
     "action": [
-      {"from": "VP Product", "text": "Review ML feature prioritization deck before Monday standup \u2014 need your input on scoring."},
-      {"from": "MBA Program Office", "text": "Fall elective registration opens Apr 10, closes Apr 15 \u2014 select 2 courses."},
-      {"from": "Fidelity", "text": "Monthly portfolio summary available \u2014 review 401k allocation vs target."}
+      { "from": "Sarah Chen", "text": "Review updated Meridian revenue projections before Thursday standup \u2014 need sign-off on assumptions." },
+      { "from": "MBA Program Office", "text": "Fall elective registration opens Apr 20, closes Apr 30 \u2014 select 2 courses." },
+      { "from": "Fidelity", "text": "Monthly portfolio summary available \u2014 review 401(k) allocation vs. target." }
     ],
     "actionCount": 3,
     "fyi": [
-      {"from": "PMI", "text": "PMP exam prep: New practice questions available in your study portal"},
-      {"from": "Strava", "text": "Weekly training summary: 18.2 miles this week, on pace for half-marathon"},
-      {"from": "Coursera", "text": "New course recommendation: Advanced Product Analytics"}
+      { "from": "CFA Institute", "text": "CFA exam prep: New practice questions available in your study portal." },
+      { "from": "Strava", "text": "Weekly training summary: 22.4 miles this week, on pace for half-marathon." },
+      { "from": "Upwork", "text": "2 new job matches for 'Financial Modeling' \u2014 review and apply." }
     ],
     "fyiCount": 3
   }
 };
 
-// ===== FITNESS HEATMAP DATA (8 weeks) =====
-const HEATMAP_DATA = (function() {
-  // Generate 56 days of realistic run+gym data
-  // Pattern: Run Mon/Wed/Fri/Sun, Gym Tue/Thu/Sat — with some missed days
-  const today = new Date('2026-04-04');
+// ===== SYNTHETIC HEATMAP DATA =====
+const FITNESS_LOG = (function() {
+  const today = new Date('2026-04-15');
   const log = [];
-  const missedRuns = new Set([3, 10, 17, 24, 38, 45]); // days ago that were missed runs
-  const missedGyms = new Set([5, 12, 19, 33, 40, 47]); // days ago that were missed gyms
   for (let i = 55; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const dow = d.getDay(); // 0=Sun
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const dow = d.getDay(); const key = d.toISOString().slice(0, 10);
+    if ([1, 3, 5].includes(dow) && Math.random() > 0.15) log.push({ date: key, type: 'run' });
+    if ([2, 4, 6].includes(dow) && Math.random() > 0.15) log.push({ date: key, type: 'gym' });
+    if (dow === 0 && Math.random() > 0.7) log.push({ date: key, type: 'other' });
+  }
+  return log;
+})();
+
+const NUTRITION_LOG = (function() {
+  const today = new Date('2026-04-15');
+  const log = {};
+  for (let i = 55; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
     const key = d.toISOString().slice(0, 10);
-    // Run days: Mon(1), Wed(3), Fri(5), Sun(0)
-    if ([0, 1, 3, 5].includes(dow) && !missedRuns.has(i)) {
-      log.push({ date: key, type: 'run' });
-    }
-    // Gym days: Tue(2), Thu(4), Sat(6)
-    if ([2, 4, 6].includes(dow) && !missedGyms.has(i)) {
-      log.push({ date: key, type: 'gym' });
+    const r = Math.random();
+    if (r > 0.2) {
+      const adherence = 0.5 + Math.random() * 0.5;
+      log[key] = { totals: { cal: Math.round(2400 * adherence), p: Math.round(180 * adherence), c: Math.round(270 * adherence), f: Math.round(75 * adherence) }, totalMeals: Math.round(4 + Math.random() * 3) };
     }
   }
   return log;
 })();
 
+const ACTIVITY_DATA = (function() {
+  const projects = ['Consulting', 'Investments', 'Education', 'Personal'];
+  const rates = { Consulting: 0.45, Investments: 0.2, Education: 0.7, Personal: 0.55 };
+  const out = {};
+  projects.forEach(p => {
+    const days = [];
+    for (let i = 0; i < 30; i++) days.push(Math.random() < rates[p]);
+    out[p] = days;
+  });
+  return out;
+})();
+
 // ===== RENDER ENGINE =====
 function init() {
-  DATA = EMBEDDED_DATA;
-
+  DATA = DATA_EMBEDDED;
   BRIEF_DATE = DATA.date;
-  MEAL_TARGETS = DATA.mealTargets || DATA.meals?.targets || { cal: 2200, p: 165, c: 250, f: 75, fiber: 30 };
-  SUBSTITUTE_ITEMS = DATA.substituteItems || {};
-  QOTD_CORRECT = DATA.qotd?.correctAnswer || '';
-  QOTD_TOPIC = DATA.qotd?.topic || '';
-
-  // Build fiber map from meals
-  MEAL_FIBER = {};
-  (DATA.meals?.items || []).forEach(m => { MEAL_FIBER[m.id] = m.fiber || 0; });
-
-  document.title = `Daily Tracker \u2014 ${DATA.dayLabel || DATA.date}`;
+  MEAL_TARGETS = DATA.meals?.targets || { cal: 2400, p: 180, c: 270, f: 75, fiber: 35 };
+  QOTD_DATA = DATA.qotd || {};
+  document.title = `Daily Tracker \u2014 ${DATA.dayLabel}`;
   document.getElementById('app').innerHTML = renderAll();
   attachHandlers();
   loadSavedState();
+  loadTrackers();
+  loadHeatmaps();
+  const firstTab = document.querySelector('.qotd-tab');
+  if (firstTab) switchQotdTab(firstTab.dataset.qotdTab);
 }
 
 function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
 function renderAll() {
-  return renderHero() + renderGoals() + renderQOTD() + renderHitList() + renderActionBoard() +
-    renderTrackers() + renderNutrition() + renderSchedule() + renderInbox();
+  return renderHero() + renderQOTD() + renderHitList() +
+    '<div id="trackers-grid"></div>' +
+    renderActionBoard() + renderNutrition() + renderSchedule() + renderInbox();
 }
 
 // ----- HERO -----
 function renderHero() {
   const h = DATA.hero?.stats || {};
+  const pct = (cur, tgt) => tgt ? Math.min(Math.round(cur / tgt * 100), 100) : 0;
   const stats = [];
-  if (h.income) stats.push(`<div class="stat"><span>&#128176; Income</span><span class="stat-value">${h.income.current}K</span><span style="color:rgba(255,255,255,0.3)">/${h.income.target}K</span><div class="stat-bar"><div class="stat-bar-fill g1-fill" style="width:${h.income.pct}%"></div></div></div>`);
-  if (h.cfa) stats.push(`<div class="stat"><span>&#128218; PMP</span><span class="stat-value">${h.cfa.current}/${h.cfa.target}</span><div class="stat-bar"><div class="stat-bar-fill g2-fill" style="width:${h.cfa.pct}%"></div></div></div>`);
-  if (h.weight) stats.push(`<div class="stat"><span>&#128170; Weight</span><span class="stat-value">${h.weight.current}</span><span style="color:rgba(255,255,255,0.3)">/${h.weight.target}</span><div class="stat-bar"><div class="stat-bar-fill g3-fill" style="width:${h.weight.pct}%"></div></div></div>`);
+  if (h.income) stats.push(`<div class="stat"><span>&#128176; Income</span><span class="stat-value">${h.income.current}K</span><span style="color:rgba(255,255,255,0.3)">/${h.income.target}K</span><div class="stat-bar"><div class="stat-bar-fill g1-fill" style="width:${pct(h.income.current,h.income.target)}%"></div></div></div>`);
+  if (h.cfa) stats.push(`<div class="stat"><span>&#128218; CFA</span><span class="stat-value">${h.cfa.current}/${h.cfa.target}</span><div class="stat-bar"><div class="stat-bar-fill g2-fill" style="width:${pct(h.cfa.current,h.cfa.target)}%"></div></div></div>`);
+  if (h.weight) stats.push(`<div class="stat"><span>&#128170; Weight</span><span class="stat-value">${h.weight.current}</span><span style="color:rgba(255,255,255,0.3)">/${h.weight.target}</span><div class="stat-bar"><div class="stat-bar-fill g3-fill" style="width:${pct(h.weight.current,h.weight.target)}%"></div></div></div>`);
   if (h.gpa !== undefined) stats.push(`<div class="stat"><span>&#127891; GPA</span><span class="stat-value">${h.gpa}</span></div>`);
-  stats.push(`<div class="stat"><span>&#127860; Nutrition</span><span class="stat-value" id="hero-meal-streak">${h.nutrition_streak || 0}d streak</span></div>`);
-
+  const nutr = h.nutrition || {};
+  stats.push(`<div class="stat"><span>&#127860; Nutrition</span><span class="stat-value">${nutr.this_month || 0}/${nutr.days_in_month || 30}</span></div>`);
   return `<div class="hero">
   <div class="hero-top">
     <div><div class="hero-day">${esc(DATA.dayLabel)}</div><div class="hero-sub">Daily Tracker &mdash; ${DATA.year}</div></div>
@@ -525,73 +544,72 @@ function renderHero() {
 </div>`;
 }
 
-// ----- GOAL PROGRESS ROW -----
-function renderGoals() {
-  const h = DATA.hero?.stats || {};
-  return `<div class="goals-row">
-  <div class="goal-card g1">
-    <div class="goal-label">Goal 1 &mdash; Career Growth</div>
-    <div class="goal-metric">$${h.income?.current || 0}K <span>/ $${h.income?.target || 0}K</span></div>
-    <div class="goal-detail">Annual income target</div>
-    <div class="goal-bar"><div class="goal-bar-fill" style="width:${h.income?.pct || 0}%"></div></div>
-  </div>
-  <div class="goal-card g2">
-    <div class="goal-label">Goal 2 &mdash; Academic</div>
-    <div class="goal-metric">3.67 <span>GPA</span></div>
-    <div class="goal-detail">PMP ${h.cfa?.current || 0}/${h.cfa?.target || 0} modules (${h.cfa?.pct || 0}%)</div>
-    <div class="goal-bar"><div class="goal-bar-fill" style="width:${h.cfa?.pct || 0}%"></div></div>
-  </div>
-  <div class="goal-card g3">
-    <div class="goal-label">Goal 3 &mdash; Health &amp; Fitness</div>
-    <div class="goal-metric">${h.weight?.current || 0} <span>/ ${h.weight?.target || 0} lbs</span></div>
-    <div class="goal-detail">Weight target (${h.weight?.pct || 0}% progress)</div>
-    <div class="goal-bar"><div class="goal-bar-fill" style="width:${h.weight?.pct || 0}%"></div></div>
-  </div>
-</div>`;
-}
-
 // ----- QOTD -----
 function renderQOTD() {
-  const q = DATA.qotd;
-  if (!q) return '';
-  const opts = (q.options || []).map(o =>
-    `<button class="qotd-btn" data-answer="${esc(o.key)}" onclick="selectAnswer(this)">${esc(o.text)}</button>`
-  ).join('');
-  return `<div class="card always-open" style="border-left: 3px solid var(--indigo);">
-  <div class="card-header" style="padding-bottom:0">
-    <span class="card-icon">&#129504;</span>
-    <span class="card-title">Question of the Day</span>
-    <span class="card-count" style="background:var(--indigo-light);color:var(--indigo)">${esc(q.topic)}</span>
-  </div>
-  <div class="card-body-wrap"><div class="card-body">
-    <p style="font-size:14px;font-weight:500;color:var(--text);margin:10px 0 12px;line-height:1.6;">${esc(q.question)}</p>
-    <div class="qotd-options" id="qotd-options">${opts}</div>
-    <div class="qotd-reveal" id="qotd-reveal" style="display:none">
-      <div style="font-size:13px;color:var(--text-secondary);margin-top:12px;padding:12px 14px;background:var(--bg);border-radius:var(--radius-sm);line-height:1.65;">${q.explanation || ''}</div>
+  const qotd = DATA.qotd;
+  if (!qotd) return '';
+  function renderQ(q, qid) {
+    if (!q) return '';
+    const icon = qid === 'cfa' ? '&#128218;' : '&#129504;';
+    const opts = (q.options || []).map(o =>
+      `<button class="qotd-btn" data-answer="${esc(o.key)}" onclick="selectAnswer(this,'${qid}')">${esc(o.text)}</button>`
+    ).join('');
+    return `<div class="qotd-panel" id="qotd-panel-${qid}" style="display:none">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+      <span style="font-size:14px">${icon}</span>
+      <span style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">${esc(q.topic)}</span>
     </div>
+    <p style="font-size:14px;font-weight:500;color:var(--text);margin:0 0 12px;line-height:1.6;">${esc(q.question)}</p>
+    <div class="qotd-options" id="qotd-options-${qid}">${opts}</div>
+    <div id="qotd-reveal-${qid}" style="display:none">
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:12px;padding:12px 14px;background:var(--bg);border-radius:var(--radius-sm);line-height:1.65;">
+        <strong style="color:var(--green)">&#10003; ${esc(q.correct_label || '')}</strong><br><br>${esc(q.explanation || '')}
+      </div>
+    </div>
+  </div>`;
+  }
+  const tabs = [];
+  if (qotd.cfa) tabs.push({ id: 'cfa', label: '&#128218; CFA', accent: 'var(--indigo)', accentBg: 'var(--indigo-light)' });
+  if (qotd.reflect) tabs.push({ id: 'reflect', label: '&#129504; Reflect', accent: 'var(--gold)', accentBg: 'var(--gold-light)' });
+  const tabBtns = tabs.map((t, i) =>
+    `<button class="qotd-tab${i === 0 ? ' qotd-tab-active' : ''}" data-qotd-tab="${t.id}" style="--tab-accent:${t.accent};--tab-accent-bg:${t.accentBg}" onclick="switchQotdTab('${t.id}')">${t.label}</button>`
+  ).join('');
+  return `<div class="card always-open" style="margin-bottom:12px">
+  <div class="card-header" style="padding-bottom:0">
+    <span class="card-icon">&#10067;</span>
+    <span class="card-title">Question of the Day</span>
+  </div>
+  <div style="display:flex;gap:6px;padding:8px 16px 0;">${tabBtns}</div>
+  <div class="card-body-wrap"><div class="card-body" style="padding-top:10px">
+    ${renderQ(qotd.cfa, 'cfa')}${renderQ(qotd.reflect, 'reflect')}
   </div></div>
 </div>`;
 }
 
 // ----- HIT LIST -----
+function renderDetail(it) {
+  const dt = it.detailType || 'note';
+  const txt = esc(it.detail || '');
+  if (!txt) return '';
+  if (dt === 'time') return ` <span style="color:var(--text-muted);font-size:12px">&#128336; ${txt}</span>`;
+  if (dt === 'deadline') {
+    const color = it.overdueBadge ? 'var(--coral)' : 'var(--amber)';
+    return ` <span style="color:${color};font-size:12px">&#128197; ${txt}</span>`;
+  }
+  if (dt === 'count') return ` <span style="color:var(--text-muted);font-size:12px">&#128202; ${txt}</span>`;
+  return ` <span style="color:var(--text-muted);font-size:12px">${txt}</span>`;
+}
+
 function renderHitList() {
   const items = DATA.hitList || [];
   const cats = {};
-  items.forEach(it => {
-    const c = it.category || 'Other';
-    if (!cats[c]) cats[c] = [];
-    cats[c].push(it);
-  });
+  items.forEach(it => { const c = it.category || 'Other'; if (!cats[c]) cats[c] = []; cats[c].push(it); });
   let html = '';
   for (const [cat, list] of Object.entries(cats)) {
     html += `<div class="hl-category">${esc(cat)}</div><ul class="checklist">`;
     list.forEach(it => {
-      const attrs = [];
-      if (it.fitness) attrs.push(`data-fitness="${esc(it.fitness)}"`);
-      if (it.reminderName) attrs.push(`data-reminder-name="${esc(it.reminderName)}" data-reminder-list="${esc(it.reminderList || '')}"`);
       const badge = it.overdueBadge ? `<span class="badge overdue">${esc(it.overdueBadge)}</span> ` : '';
-      const fitnessForm = it.fitness ? '<div class="fitness-form"><div class="fitness-form-inner"></div></div>' : '';
-      html += `<li><input type="checkbox" id="${esc(it.id)}" ${attrs.join(' ')}><label for="${esc(it.id)}">${badge}<strong>${esc(it.label)}</strong> &mdash; ${esc(it.detail)} <span class="tag ${it.tagGoal}">${esc(it.tag)}</span></label>${fitnessForm}</li>`;
+      html += `<li><input type="checkbox" id="${esc(it.id)}"><label for="${esc(it.id)}">${badge}<strong>${esc(it.label)}</strong>${renderDetail(it)} <span class="tag ${it.tagGoal}">${esc(it.tag)}</span></label></li>`;
     });
     html += '</ul>';
   }
@@ -602,7 +620,7 @@ function renderHitList() {
     <span class="card-count" id="hl-progress">0 / ${items.length}</span>
   </div>
   <div class="card-body-wrap"><div class="card-body">
-    <div class="focus-quote">${DATA.focus_quote || DATA.focusQuote || ''}</div>
+    <div class="focus-quote">${DATA.focus_quote || ''}</div>
     ${html}
   </div></div>
 </div>`;
@@ -611,25 +629,23 @@ function renderHitList() {
 // ----- ACTION BOARD -----
 function renderActionBoard() {
   const ab = DATA.actionBoard || {};
-  const projects = Object.keys(ab);
-  let total = 0;
+  const PROJ_ORDER = ['Consulting', 'Investments', 'Education', 'Personal'];
   let projHtml = '';
-  for (const proj of projects) {
+  let totalAll = 0;
+  for (const proj of PROJ_ORDER) {
     const items = ab[proj] || [];
-    total += items.length;
+    totalAll += items.length;
     let listHtml = '';
     items.forEach(it => {
+      const carry = it.carryOver ? `<span class="ab-carry-badge">prev week</span>` : '';
       listHtml += `<li>
-        <span class="ab-source ${esc(it.source)}"></span>
-        <input type="checkbox" id="${esc(it.id)}" data-project="${esc(proj)}" data-thread-id="${esc(it.threadId)}">
-        <label for="${esc(it.id)}">${esc(it.text)}</label>
+        <span class="ab-source ${esc(it.source || 'claude')}"></span>
+        <input type="checkbox" id="${esc(it.id)}" data-project="${esc(proj)}">
+        <label for="${esc(it.id)}">${esc(it.text)}${carry}</label>
       </li>`;
     });
     projHtml += `<div class="ab-project" data-project="${esc(proj)}">
-      <div class="ab-project-header">
-        <span class="ab-project-name">${esc(proj)}</span>
-        <span class="ab-project-count">0 / ${items.length}</span>
-      </div>
+      <div class="ab-project-header"><span class="ab-project-name">${esc(proj)}</span><span class="ab-project-count">0 / ${items.length}</span></div>
       <div class="ab-project-bar"><div class="ab-project-fill" style="width:0%"></div></div>
       <ul class="ab-checklist">${listHtml}</ul>
     </div>`;
@@ -638,7 +654,7 @@ function renderActionBoard() {
   <div class="card-header">
     <span class="card-icon">&#128203;</span>
     <span class="card-title">Action Board</span>
-    <span class="card-count" id="ab-progress">0 / ${total}</span>
+    <span style="font-size:11px;color:var(--text-muted);margin-left:auto;">Week of Apr 14</span>
   </div>
   <div class="card-body-wrap"><div class="card-body">
     <div class="action-board">${projHtml}</div>
@@ -646,117 +662,174 @@ function renderActionBoard() {
 </div>`;
 }
 
-// ----- TRACKERS -----
-function renderTrackers() {
-  const cfa = DATA.trackers?.cfa;
-  const mba = DATA.trackers?.mba;
-  if (!cfa && !mba) return '';
-  function renderTracker(t) {
-    const statsRow = (t.stats || []).map(s => `<span class="tracker-stat">${esc(s.label)}: <strong>${esc(s.value)}</strong></span>`).join('');
-    const warning = t.warning ? `<span style="color:var(--coral);font-weight:600">&#9888; ${esc(t.warning)}</span>` : '';
-    const detail = t.detailHtml || (t.detail ? (t.detail.includes('<') ? t.detail : `<span style="color:var(--coral);font-weight:600">&#9888; ${esc(t.detail)}</span>`) : '');
-    const nextRow = t.next ? `<div class="tracker-row" style="margin-top:4px"><span class="tracker-stat">Next: <strong>${esc(t.next)}</strong></span></div>` : '';
-    return `<div class="card always-open">
-      <div class="tracker" style="border-top: 3px solid ${t.borderColor || t.barColor}; border-radius: var(--radius) var(--radius) 0 0;">
-        <div class="tracker-label">${esc(t.title)}</div>
-        <div class="tracker-value">${esc(t.current)}</div>
-        <div class="tracker-sub">${detail}${warning ? '<br>' + warning : ''}</div>
-        <div class="tracker-bar"><div class="tracker-bar-fill" style="width:${t.barPct}%; background:${t.barColor}"></div></div>
-        <div class="tracker-row">${statsRow}</div>
-        ${nextRow}
-      </div>
-    </div>`;
-  }
-  return `<div class="two-col">${cfa ? renderTracker(cfa) : ''}${mba ? renderTracker(mba) : ''}</div>`;
+// ----- PROGRESS TRACKERS -----
+function loadTrackers() {
+  const container = document.getElementById('trackers-grid');
+  if (!container) return;
+  const ctx = DATA.monthlyContext || {};
+  const daysInMonth = 30, daysElapsed = 15;
+  const projects = [
+    { key: 'Consulting', icon: '&#128188;', color: 'var(--gold)' },
+    { key: 'Investments', icon: '&#127807;', color: 'var(--green)' },
+    { key: 'Education', icon: '&#128218;', color: 'var(--blue)' },
+    { key: 'Personal', icon: '&#9889;', color: 'var(--coral)' }
+  ];
+  const weekData = { Consulting: { done: 1, total: 4 }, Investments: { done: 0, total: 3 }, Education: { done: 1, total: 3 }, Personal: { done: 2, total: 4 } };
+  const cards = projects.map(p => {
+    const dots = ACTIVITY_DATA[p.key] || new Array(daysInMonth).fill(false);
+    const week = weekData[p.key] || { done: 0, total: 6 };
+    let briefLines = (ctx[p.key] || []).slice();
+    if (p.key === 'Education') briefLines.unshift('CFA: Module 18 / 48 \u00b7 Exam Nov 18 (217 days)');
+    const stripDots = Array.from({ length: daysInMonth }, (_, i) => {
+      const isFuture = (i + 1) > daysElapsed;
+      const isActive = !isFuture && dots[i];
+      const isToday = (i + 1) === daysElapsed;
+      let style = '', cls = 'pt-dot';
+      if (isFuture) cls += ' future';
+      else if (isActive) style = `background:${p.color}`;
+      if (isToday && isActive) style += `;outline:2px solid ${p.color};outline-offset:1px`;
+      return `<div class="${cls}" style="${style}"></div>`;
+    }).join('');
+    const pips = Array.from({ length: 6 }, (_, i) =>
+      `<div class="pt-pip" style="${i < week.done ? `background:${p.color}` : ''}"></div>`
+    ).join('');
+    const briefHtml = briefLines.slice(0, 3).map((line, i) =>
+      `<div class="pt-brief-line${i === 0 ? ' pt-brief-first' : ''}">${esc(line)}</div>`
+    ).join('');
+    return `<div class="pt-card" style="border-top:3px solid ${p.color}">
+  <div class="pt-header"><span class="pt-title">${esc(p.key)}</span><span class="pt-icon">${p.icon}</span></div>
+  <div class="pt-strip">${stripDots}</div>
+  <div class="pt-week"><span class="pt-week-label">Week</span>${pips}<span class="pt-week-count">${week.done}&thinsp;/&thinsp;${week.total}</span></div>
+  <div class="pt-divider"></div>
+  <div class="pt-brief">${briefHtml}</div>
+</div>`;
+  }).join('');
+  container.innerHTML = `<div class="pt-grid">${cards}</div>`;
 }
 
-// ----- NUTRITION -----
+// ----- HEALTH & NUTRITION -----
+const MEAL_SLOTS = [
+  { id: 'slot-0', time: '6:30 AM' }, { id: 'slot-1', time: '8:00 AM' },
+  { id: 'slot-2', time: '10:30 AM' }, { id: 'slot-3', time: '1:00 PM' },
+  { id: 'slot-4', time: '4:30 PM' }, { id: 'slot-5', time: '7:00 PM' },
+  { id: 'slot-6', time: '9:00 PM' }
+];
+
 function renderNutrition() {
-  const meals = DATA.meals?.items || [];
   const tgt = MEAL_TARGETS;
-  let mealHtml = '';
-  meals.forEach(m => {
-    mealHtml += `<li>
-      <input type="checkbox" id="${esc(m.id)}" data-cal="${m.cal}" data-p="${m.p}" data-c="${m.c}" data-f="${m.f}" data-onplan="true">
-      <div class="meal-name">${esc(m.name)} <small>${esc(m.time)}</small></div>
-      <div class="meal-cal">${m.cal} cal</div>
-      <button class="meal-swap-btn" onclick="toggleSwap(this)">&#9998;</button>
-      <div class="meal-swap-form"></div>
+  const suggested = DATA.meals?.items || [];
+  const sugMap = {}; suggested.forEach((m, i) => { sugMap['slot-' + i] = m; });
+  let slotsHtml = '';
+  MEAL_SLOTS.forEach(slot => {
+    const sug = sugMap[slot.id];
+    const sugText = sug ? esc(sug.name) : '';
+    slotsHtml += `<li class="meal-slot" id="${slot.id}">
+      <div class="meal-slot-time">${slot.time}</div>
+      <div class="meal-slot-items" id="${slot.id}-items">
+        ${sugText ? `<div class="meal-slot-suggested" onclick="logSuggested('${slot.id}')" title="Tap to log">&#128172; ${sugText}</div>` : ''}
+      </div>
+      <button class="meal-slot-add" onclick="openFoodSearch('${slot.id}')">+</button>
     </li>`;
   });
-
   return `<div class="card always-open">
   <div class="card-header">
     <span class="card-icon">&#127860;</span>
-    <span class="card-title">Today's Nutrition</span>
+    <span class="card-title">Health &amp; Nutrition</span>
+    <span style="font-size:11px;color:var(--text-muted);margin-left:auto">11-day streak</span>
   </div>
   <div class="card-body-wrap"><div class="card-body">
-    <div class="nutrition-streak">
-      <span class="streak-fire">&#128293;</span>
-      <div>
-        <div class="streak-text"><span id="nutrition-streak-count">${DATA.hero?.stats?.nutrition_streak || 0}</span> day on-plan streak</div>
-        <div class="streak-sub">Check off meals as you eat them. Tap &#9998; to log a swap.</div>
-      </div>
-    </div>
     <div class="meal-tracker-header">
       <div><div class="meal-cal-total"><span id="cal-current">0</span> <span class="meal-cal-target">/ ${tgt.cal?.toLocaleString()} cal</span></div></div>
       <div style="font-size:12px;color:var(--text-secondary)" id="cal-pct">0%</div>
     </div>
     <div class="meal-bar"><div class="meal-bar-fill" id="cal-bar" style="width:0%"></div></div>
-    <ul class="meal-list">${mealHtml}</ul>
     <div class="macro-bars">
-      <div class="macro-item"><div class="macro-item-label">Protein</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-p" style="width:0%"></div></div><div class="macro-item-value"><span id="val-p">0</span> /${tgt.p}g P</div></div>
-      <div class="macro-item"><div class="macro-item-label">Carbs</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-c" style="width:0%;background:var(--blue)"></div></div><div class="macro-item-value"><span id="val-c">0</span> /${tgt.c}g C</div></div>
-      <div class="macro-item"><div class="macro-item-label">Fat</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-f" style="width:0%;background:var(--coral)"></div></div><div class="macro-item-value"><span id="val-f">0</span> /${tgt.f}g F</div></div>
-      <div class="macro-item"><div class="macro-item-label">Fiber</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-fiber" style="width:0%;background:var(--green)"></div></div><div class="macro-item-value"><span id="val-fiber">0</span> /${tgt.fiber}g fiber</div></div>
+      <div class="macro-item"><div class="macro-item-label">Protein</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-p" style="width:0%"></div></div><div class="macro-item-value"><span id="val-p">0</span>/${tgt.p}g</div></div>
+      <div class="macro-item"><div class="macro-item-label">Carbs</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-c" style="width:0%;background:var(--blue)"></div></div><div class="macro-item-value"><span id="val-c">0</span>/${tgt.c}g</div></div>
+      <div class="macro-item"><div class="macro-item-label">Fat</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-f" style="width:0%;background:var(--coral)"></div></div><div class="macro-item-value"><span id="val-f">0</span>/${tgt.f}g</div></div>
+      <div class="macro-item"><div class="macro-item-label">Fiber</div><div class="macro-item-bar"><div class="macro-item-fill" id="bar-fiber" style="width:0%;background:var(--green)"></div></div><div class="macro-item-value"><span id="val-fiber">0</span>/${tgt.fiber}g</div></div>
     </div>
-    <div class="heatmap">
-      <div class="heatmap-label">Activity &mdash; Last 8 Weeks</div>
-      <div class="heatmap-grid" id="heatmap"></div>
-      <div class="heatmap-legend">
-        <span><div class="legend-dot" style="background:var(--green)"></div> Run</span>
-        <span><div class="legend-dot" style="background:var(--blue)"></div> Gym</span>
-        <span><div class="legend-dot" style="background:var(--gold)"></div> Both</span>
-        <span><div class="legend-dot" style="background:var(--bg-subtle)"></div> Rest</span>
+    <ul class="meal-slots">${slotsHtml}</ul>
+    <div class="health-heatmaps">
+      <div class="heatmap-section">
+        <div class="heatmap-label">Fitness</div>
+        <div class="heatmap-scroll"><div class="heatmap-grid" id="heatmap-fitness"></div></div>
+        <div class="heatmap-legend">
+          <span><div class="legend-dot" style="background:var(--green)"></div> Run</span>
+          <span><div class="legend-dot" style="background:var(--blue)"></div> Gym</span>
+          <span><div class="legend-dot" style="background:var(--coral)"></div> Other</span>
+          <span><div class="legend-dot" style="background:var(--bg-subtle)"></div> Rest</span>
+        </div>
+      </div>
+      <div class="heatmap-section">
+        <div class="heatmap-label">Nutrition</div>
+        <div class="heatmap-scroll"><div class="heatmap-grid" id="heatmap-nutrition"></div></div>
+        <div class="heatmap-legend">
+          <span><div class="legend-dot" style="background:#8B5CF6"></div> 90%+</span>
+          <span><div class="legend-dot" style="background:#14B8A6"></div> 80%+</span>
+          <span><div class="legend-dot" style="background:var(--amber)"></div> 50%+</span>
+          <span><div class="legend-dot" style="background:#FCA5A5"></div> &lt;50%</span>
+          <span><div class="legend-dot" style="background:var(--bg-subtle)"></div> None</span>
+        </div>
+      </div>
+    </div>
+    <div class="fitness-log">
+      <div class="fitness-log-row">
+        <div class="fitness-log-card" id="fitness-card-gym">
+          <div class="flc-header"><span class="flc-icon">&#128170;</span><span class="flc-label">Gym</span><button class="flc-action" id="btn-log-gym" onclick="showFitnessLogger('gym')">Log</button></div>
+          <div class="flc-detail" id="flc-gym-detail"></div>
+          <div class="flc-form" id="flc-gym-form" style="display:none"></div>
+        </div>
+        <div class="fitness-log-card" id="fitness-card-run">
+          <div class="flc-header"><span class="flc-icon">&#127939;</span><span class="flc-label">Run</span><button class="flc-action" id="btn-log-run" onclick="showFitnessLogger('run')">Log</button></div>
+          <div class="flc-detail" id="flc-run-detail"></div>
+          <div class="flc-form" id="flc-run-form" style="display:none"></div>
+        </div>
+        <div class="fitness-log-card" id="fitness-card-other">
+          <div class="flc-header"><span class="flc-icon">&#9889;</span><span class="flc-label">Other</span><button class="flc-action" id="btn-log-other" onclick="showFitnessLogger('other')">Log</button></div>
+          <div class="flc-detail" id="flc-other-detail"></div>
+          <div class="flc-form" id="flc-other-form" style="display:none"></div>
+        </div>
       </div>
     </div>
   </div></div>
+</div>
+<div class="food-search-overlay" id="food-search-overlay" onclick="if(event.target===this)closeFoodSearch()">
+  <div class="food-search-panel">
+    <div class="food-search-header"><input type="text" class="food-search-input" id="food-search-input" placeholder="Search foods..." oninput="searchFoods(this.value)" autocomplete="off"></div>
+    <div class="food-search-results" id="food-search-results"></div>
+    <div class="food-cart-bar" id="food-cart-bar" style="display:none"></div>
+    <div class="food-search-add-new"><button class="food-search-add-btn" onclick="closeFoodSearch()">+ Add new food</button></div>
+  </div>
 </div>`;
 }
 
 // ----- SCHEDULE -----
 function renderSchedule() {
-  const s = DATA.schedule;
-  if (!s) return '';
-  const todayNote = DATA.note ? ` <span style="color:var(--green)">${esc(DATA.note)}</span>` : '';
+  const s = DATA.schedule; if (!s) return '';
   const todayItems = (s.today || []).map(e => `<li><span class="event-time">${esc(e.time)}</span> ${esc(e.text)}</li>`).join('');
+  const tomorrowItems = (s.tomorrow || []).map(e => `<li><span class="event-time">${esc(e.time)}</span> ${esc(e.text)}</li>`).join('');
   const upcoming = (s.upcoming || []).map(e => `<li><span class="event-time">${esc(e.date)}</span> ${esc(e.text)}</li>`).join('');
-  return `<div class="card open">
-  <div class="card-header collapsible" onclick="toggleCard(this)">
-    <span class="card-icon">&#128197;</span>
-    <span class="card-title">Today &amp; Upcoming</span>
-    <span class="card-chevron">&#9654;</span>
-  </div>
+  const lbl = 'font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:6px;';
+  return `<div class="card always-open">
+  <div class="card-header"><span class="card-icon">&#128197;</span><span class="card-title">Schedule</span></div>
   <div class="card-body-wrap"><div class="card-body">
-    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:6px;">Today${todayNote}</div>
-    <ul class="today-list">${todayItems}</ul>
-    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin:14px 0 6px;">Next 14 Days</div>
-    <ul class="today-list">${upcoming}</ul>
+    <div style="${lbl}">Today</div><ul class="today-list">${todayItems}</ul>
+    <div style="${lbl}margin:14px 0 6px;">Tomorrow</div><ul class="today-list">${tomorrowItems}</ul>
+    <div style="${lbl}margin:14px 0 6px;">Next 14 Days</div><ul class="today-list">${upcoming}</ul>
   </div></div>
 </div>`;
 }
 
 // ----- INBOX -----
 function renderInbox() {
-  const inbox = DATA.inbox;
-  if (!inbox) return '';
+  const inbox = DATA.inbox; if (!inbox) return '';
   const actionItems = (inbox.action || []).map(e => `<li><strong>${esc(e.from)}</strong> &mdash; ${esc(e.text)}</li>`).join('');
   const fyiItems = (inbox.fyi || []).map(e => `<li><strong>${esc(e.from)}</strong> &mdash; ${esc(e.text)}</li>`).join('');
   return `<div class="card">
   <div class="card-header collapsible" onclick="toggleCard(this)">
-    <span class="card-icon">&#128231;</span>
-    <span class="card-title">Inbox</span>
-    <span class="card-count">${inbox.actionCount || 0} actions &bull; ${inbox.fyiCount || 0} FYI</span>
+    <span class="card-icon">&#128231;</span><span class="card-title">Inbox</span>
+    <span class="card-count">${inbox.actionCount} actions &bull; ${inbox.fyiCount} FYI</span>
     <span class="card-chevron">&#9654;</span>
   </div>
   <div class="card-body-wrap"><div class="card-body">
@@ -768,19 +841,17 @@ function renderInbox() {
 </div>`;
 }
 
-// ===== INTERACTIVITY =====
+function toggleCard(header) { header.parentElement.classList.toggle('open'); }
 
+// ===== INTERACTIVITY =====
 function updateMealTracker() {
   let cal = 0, p = 0, c = 0, f = 0, fiber = 0;
-  document.querySelectorAll('.meal-list input[type="checkbox"]').forEach(box => {
-    if (box.checked) {
-      cal += parseInt(box.dataset.cal || 0);
-      p += parseInt(box.dataset.p || 0);
-      c += parseInt(box.dataset.c || 0);
-      f += parseInt(box.dataset.f || 0);
-      fiber += (MEAL_FIBER[box.id] || 0);
+  for (const items of Object.values(LOGGED_MEALS)) {
+    for (const item of items) {
+      const qty = item.qty || 1;
+      cal += item.cal * qty; p += item.p * qty; c += item.c * qty; f += item.f * qty; fiber += (item.fiber || 0) * qty;
     }
-  });
+  }
   document.getElementById('cal-current').textContent = cal.toLocaleString();
   const pct = Math.round((cal / MEAL_TARGETS.cal) * 100);
   document.getElementById('cal-pct').textContent = pct + '%';
@@ -804,13 +875,6 @@ function updateHitListProgress() {
   if (el) el.textContent = `${done} / ${all.length}`;
 }
 
-function updateAbTotalProgress() {
-  const all = document.querySelectorAll('.ab-checklist input[type="checkbox"]');
-  const done = [...all].filter(b => b.checked).length;
-  const el = document.getElementById('ab-progress');
-  if (el) el.textContent = `${done} / ${all.length}`;
-}
-
 function updateAbProgress(project) {
   const container = document.querySelector(`.ab-project[data-project="${project}"]`);
   if (!container) return;
@@ -822,317 +886,237 @@ function updateAbProgress(project) {
   if (fillEl) fillEl.style.width = (all.length > 0 ? Math.round(done / all.length * 100) : 0) + '%';
 }
 
-function toggleCard(header) { header.parentElement.classList.toggle('open'); }
-
-// Fitness Form
-function showFitnessForm(checkbox) {
-  const li = checkbox.closest('li');
-  const formWrap = li.querySelector('.fitness-form');
-  if (!formWrap) return;
-  const type = checkbox.dataset.fitness;
-  const inner = formWrap.querySelector('.fitness-form-inner');
-  const html = type === 'run'
-    ? `<div class="ff-question">How'd it feel?</div>
-       <div class="ff-options" data-field="feeling">
-         <button data-value="easy">Easy</button><button data-value="good">Good</button>
-         <button data-value="tough">Tough</button><button data-value="dead">Dead</button>
-       </div>
-       <input type="text" class="ff-input" placeholder="Distance (e.g. 5k)" data-field="distance">
-       <input type="text" class="ff-input" placeholder="Quick note (optional)" data-field="note">`
-    : `<div class="ff-question">How hard did you push?</div>
-       <div class="ff-options" data-field="intensity">
-         <button data-value="cruising">Cruising</button><button data-value="pushed">Pushed it</button>
-         <button data-value="failure">To failure</button><button data-value="beyond">Beyond</button>
-       </div>
-       <input type="text" class="ff-input" placeholder="Quick note (optional)" data-field="note">`;
-  inner.innerHTML = `<div class="ff-card">${html}<button class="ff-save">Save</button></div>`;
-  formWrap.classList.add('visible');
-  inner.querySelectorAll('.ff-options button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-    });
-  });
-  inner.querySelector('.ff-save').addEventListener('click', () => {
-    const data = { type };
-    inner.querySelectorAll('.ff-options').forEach(g => { const s = g.querySelector('.selected'); if (s) data[g.dataset.field] = s.dataset.value; });
-    inner.querySelectorAll('.ff-input').forEach(i => { if (i.value.trim()) data[i.dataset.field] = i.value.trim(); });
-    // No server call — just show confirmation
-    inner.innerHTML = '<div class="ff-card"><div class="ff-saved">Logged!</div></div>';
-    setTimeout(() => { formWrap.classList.remove('visible'); inner.innerHTML = ''; }, 1200);
-  });
+// Food search
+function openFoodSearch(slotId) {
+  ACTIVE_SLOT = slotId; CART = [];
+  document.getElementById('food-search-overlay').classList.add('visible');
+  const input = document.getElementById('food-search-input');
+  input.value = ''; input.focus(); searchFoods(''); updateCartUI();
 }
-function hideFitnessForm(cb) {
-  const fw = cb.closest('li')?.querySelector('.fitness-form');
-  if (fw) { fw.classList.remove('visible'); fw.querySelector('.fitness-form-inner').innerHTML = ''; }
+function closeFoodSearch() { document.getElementById('food-search-overlay').classList.remove('visible'); ACTIVE_SLOT = null; CART = []; }
+
+function searchFoods(query) {
+  const q = query.toLowerCase();
+  let items = Object.entries(FOOD_DB).filter(([id, food]) => !q || food.name.toLowerCase().includes(q))
+    .map(([id, food]) => ({ id, ...food })).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 25);
+  document.getElementById('food-search-results').innerHTML = items.map(food => {
+    const inCart = CART.find(c => c.id === food.id);
+    const qty = inCart ? inCart.qty : 0;
+    return `<div class="food-search-item ${qty > 0 ? 'in-cart' : ''}" data-food-id="${esc(food.id)}">
+      <div class="food-search-item-info"><div class="food-search-item-name">${esc(food.name)}</div><div class="food-search-item-serving">${esc(food.serving)}</div></div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="food-search-item-macros">${food.cal} cal</div>
+        <div class="food-qty-ctrl">
+          <button onclick="cartAdjust('${esc(food.id)}',-1)">\u2212</button>
+          <span class="food-qty-val">${qty}</span>
+          <button onclick="cartAdjust('${esc(food.id)}',1)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
-// Undo Toast
-let activeUndo = null;
-function showUndoToast(checkbox) {
-  if (activeUndo) { clearInterval(activeUndo.interval); activeUndo = null; }
-  const toast = document.getElementById('undo-toast');
-  const name = checkbox.dataset.reminderName;
-  toast.querySelector('.toast-text').textContent = `Completing "${name}"`;
-  toast.classList.add('visible');
-  let sec = 5;
-  const cd = document.getElementById('countdown');
-  cd.textContent = sec;
-  const iv = setInterval(() => {
-    sec--;
-    cd.textContent = sec;
-    if (sec <= 0) {
-      clearInterval(iv); toast.classList.remove('visible'); activeUndo = null;
-      // No server call
-    }
-  }, 1000);
-  activeUndo = { interval: iv, checkbox, name };
-  document.getElementById('undo-btn').onclick = () => {
-    clearInterval(iv); toast.classList.remove('visible');
-    checkbox.checked = false;
-    const label = checkbox.nextElementSibling;
-    if (label && label.tagName === 'LABEL') label.classList.remove('done');
-    saveState(); updateHitListProgress(); activeUndo = null;
-  };
+function cartAdjust(foodId, delta) {
+  const food = FOOD_DB[foodId]; if (!food) return;
+  let item = CART.find(c => c.id === foodId);
+  if (!item && delta > 0) { item = { id: foodId, name: food.name, cal: food.cal, p: food.p, c: food.c, f: food.f, fiber: food.fiber || 0, qty: 0 }; CART.push(item); }
+  if (item) { item.qty = Math.max(0, item.qty + delta); if (item.qty === 0) CART = CART.filter(c => c.id !== foodId); }
+  const row = document.querySelector(`[data-food-id="${foodId}"]`);
+  if (row) { const val = row.querySelector('.food-qty-val'); if (val) val.textContent = item ? item.qty : 0; row.classList.toggle('in-cart', item && item.qty > 0); }
+  updateCartUI();
 }
-function cancelUndoForBox(cb) {
-  if (activeUndo && activeUndo.checkbox === cb) {
-    clearInterval(activeUndo.interval);
-    document.getElementById('undo-toast').classList.remove('visible');
-    activeUndo = null;
+
+function updateCartUI() {
+  const bar = document.getElementById('food-cart-bar');
+  if (!bar) return;
+  if (CART.length === 0) { bar.style.display = 'none'; return; }
+  bar.style.display = 'flex';
+  const totalCal = CART.reduce((s, c) => s + c.cal * c.qty, 0);
+  const count = CART.reduce((s, c) => s + c.qty, 0);
+  bar.innerHTML = `<span>${totalCal} cal \u00b7 ${count} item${count !== 1 ? 's' : ''}</span><button class="food-cart-log" onclick="logCart()">Log</button>`;
+}
+
+function logCart() {
+  if (!ACTIVE_SLOT || CART.length === 0) return;
+  if (!LOGGED_MEALS[ACTIVE_SLOT]) LOGGED_MEALS[ACTIVE_SLOT] = [];
+  CART.forEach(item => { if (item.qty > 0) LOGGED_MEALS[ACTIVE_SLOT].push({ ...item }); });
+  renderSlotItems(ACTIVE_SLOT); updateMealTracker(); closeFoodSearch(); saveState();
+}
+
+function logSuggested(slotId) {
+  const suggested = DATA.meals?.items || [];
+  const idx = parseInt(slotId.split('-')[1]);
+  const sug = suggested[idx]; if (!sug) return;
+  if (!LOGGED_MEALS[slotId]) LOGGED_MEALS[slotId] = [];
+  LOGGED_MEALS[slotId].push({ id: sug.id, name: sug.name, cal: sug.cal, p: sug.p, c: sug.c, f: sug.f, fiber: sug.fiber || 0, qty: 1 });
+  renderSlotItems(slotId); updateMealTracker(); saveState();
+}
+
+function renderSlotItems(slotId) {
+  const container = document.getElementById(slotId + '-items'); if (!container) return;
+  const items = LOGGED_MEALS[slotId] || [];
+  if (items.length === 0) {
+    const suggested = DATA.meals?.items || [];
+    const idx = parseInt(slotId.split('-')[1]);
+    const sug = suggested[idx];
+    container.innerHTML = sug ? `<div class="meal-slot-suggested" onclick="logSuggested('${slotId}')">&#128172; ${esc(sug.name)}</div>` : '';
+    return;
   }
+  container.innerHTML = items.map((item, i) =>
+    `<div class="meal-slot-item"><span class="meal-slot-item-name">${esc(item.name)}</span><span class="meal-slot-item-cal">${(item.cal * (item.qty || 1)).toLocaleString()} cal</span><button class="meal-slot-item-remove" onclick="removeMealItem('${slotId}',${i})">&times;</button></div>`
+  ).join('');
+}
+
+function removeMealItem(slotId, idx) {
+  if (!LOGGED_MEALS[slotId]) return;
+  LOGGED_MEALS[slotId].splice(idx, 1);
+  if (LOGGED_MEALS[slotId].length === 0) delete LOGGED_MEALS[slotId];
+  renderSlotItems(slotId); updateMealTracker(); saveState();
+}
+
+// Fitness logger
+function showFitnessLogger(type) {
+  const form = document.getElementById(`flc-${type}-form`);
+  if (type === 'gym') {
+    form.innerHTML = `<div class="fitness-logger-field"><div class="fitness-logger-label">Intensity</div><div class="fitness-logger-pills" id="fl-intensity">
+      <span class="fitness-logger-pill" onclick="selectPill(this)">Cruising</span><span class="fitness-logger-pill" onclick="selectPill(this)">Pushed it</span><span class="fitness-logger-pill" onclick="selectPill(this)">To failure</span></div></div>
+      <div class="fitness-logger-field"><input type="text" class="fitness-logger-input" placeholder="Note (optional)"></div>
+      <button class="fitness-logger-save" onclick="saveFitnessLog('gym')">Save</button>`;
+  } else if (type === 'run') {
+    form.innerHTML = `<div class="fitness-logger-field"><div class="fitness-logger-label">Feeling</div><div class="fitness-logger-pills">
+      <span class="fitness-logger-pill" onclick="selectPill(this)">Easy</span><span class="fitness-logger-pill" onclick="selectPill(this)">Good</span><span class="fitness-logger-pill" onclick="selectPill(this)">Tough</span></div></div>
+      <div class="fitness-logger-field"><input type="text" class="fitness-logger-input" placeholder="Distance (e.g. 5k)"></div>
+      <button class="fitness-logger-save" onclick="saveFitnessLog('run')">Save</button>`;
+  } else {
+    form.innerHTML = `<div class="fitness-logger-field"><div class="fitness-logger-label">Activity</div><div class="fitness-logger-pills">
+      <span class="fitness-logger-pill" onclick="selectPill(this)">Swimming</span><span class="fitness-logger-pill" onclick="selectPill(this)">Yoga</span><span class="fitness-logger-pill" onclick="selectPill(this)">Stretching</span></div></div>
+      <button class="fitness-logger-save" onclick="saveFitnessLog('other')">Save</button>`;
+  }
+  form.style.display = 'block';
+}
+
+function selectPill(pill) { pill.parentElement.querySelectorAll('.fitness-logger-pill').forEach(p => p.classList.remove('selected')); pill.classList.add('selected'); }
+
+function saveFitnessLog(type) {
+  const card = document.getElementById(`fitness-card-${type}`);
+  if (card) card.classList.add('logged');
+  const btn = document.getElementById(`btn-log-${type}`);
+  if (btn) { btn.textContent = '\u2713'; btn.classList.add('done'); }
+  const form = document.getElementById(`flc-${type}-form`);
+  if (form) { form.style.display = 'none'; form.innerHTML = ''; }
+  const detail = document.getElementById(`flc-${type}-detail`);
+  if (detail) detail.textContent = 'Logged';
+  saveState();
 }
 
 // QOTD
-function selectAnswer(btn) {
-  const opts = document.getElementById('qotd-options');
-  const isCorrect = btn.dataset.answer === QOTD_CORRECT;
+function switchQotdTab(tabId) {
+  document.querySelectorAll('.qotd-panel').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.qotd-tab').forEach(t => t.classList.remove('qotd-tab-active'));
+  const panel = document.getElementById(`qotd-panel-${tabId}`);
+  if (panel) panel.style.display = 'block';
+  const tab = document.querySelector(`[data-qotd-tab="${tabId}"]`);
+  if (tab) tab.classList.add('qotd-tab-active');
+}
+
+function selectAnswer(btn, qid) {
+  const q = QOTD_DATA[qid]; if (!q) return;
+  const opts = document.getElementById(`qotd-options-${qid}`);
   opts.querySelectorAll('.qotd-btn').forEach(b => {
     b.disabled = true;
-    if (b.dataset.answer === QOTD_CORRECT) b.classList.add('correct');
-    else if (b === btn && !isCorrect) b.classList.add('wrong');
+    if (b.dataset.answer === q.correctAnswer) b.classList.add('correct');
+    else if (b === btn && btn.dataset.answer !== q.correctAnswer) b.classList.add('wrong');
   });
   btn.classList.add('selected');
-  document.getElementById('qotd-reveal').style.display = 'block';
-  // No server call
+  document.getElementById(`qotd-reveal-${qid}`).style.display = 'block';
 }
 
-// Meal swap
-function toggleSwap(btn) {
-  const li = btn.closest('li');
-  const form = li.querySelector('.meal-swap-form');
-  if (!form) return;
-  if (form.classList.contains('visible')) { form.classList.remove('visible'); return; }
-  const mealId = li.querySelector('input[type="checkbox"]').id;
-  const items = SUBSTITUTE_ITEMS[mealId];
-  if (!items) {
-    form.innerHTML = `<input type="text" placeholder="Describe what you ate..." class="swap-text" style="width:100%;padding:6px 10px;border:1px solid var(--card-border);border-radius:8px;font-size:12px;font-family:inherit;outline:none;margin-bottom:6px;">
-      <input type="number" placeholder="Estimated calories" class="swap-cal-input" style="width:100%;padding:6px 10px;border:1px solid var(--card-border);border-radius:8px;font-size:12px;font-family:inherit;outline:none;margin-bottom:6px;">
-      <button class="meal-swap-save" onclick="saveCustomSwap(this)">Log swap</button>`;
-    form.classList.add('visible');
-    return;
-  }
-  let html = '<div class="swap-picker">';
-  const hasGroups = items.some(i => i.group);
-  if (hasGroups) {
-    const groups = {};
-    items.forEach((item, idx) => { const g = item.group || 'Other'; if (!groups[g]) groups[g] = []; groups[g].push({ ...item, idx }); });
-    for (const [groupName, groupItems] of Object.entries(groups)) {
-      html += `<div class="swap-group-label">${groupName}</div>`;
-      groupItems.forEach(item => { html += renderSwapItem(item, item.idx); });
+// Heatmaps
+function loadHeatmaps() {
+  const today = new Date(BRIEF_DATE);
+  let earliest = new Date(today); earliest.setDate(earliest.getDate() - 55);
+  while (earliest.getDay() !== 1) earliest.setDate(earliest.getDate() - 1);
+
+  const fitGrid = document.getElementById('heatmap-fitness');
+  if (fitGrid) {
+    fitGrid.innerHTML = '';
+    const fitMap = {};
+    FITNESS_LOG.forEach(e => { if (!fitMap[e.date]) fitMap[e.date] = new Set(); fitMap[e.date].add(e.type); });
+    const d = new Date(earliest);
+    while (d <= today) {
+      const key = d.toISOString().slice(0, 10);
+      const div = document.createElement('div'); div.className = 'hm-day';
+      if (d > today) div.classList.add('future');
+      const acts = fitMap[key];
+      if (acts) { if (acts.has('gym')) div.classList.add('gym'); else if (acts.has('run')) div.classList.add('run'); else div.classList.add('other-activity'); }
+      if (key === BRIEF_DATE) div.classList.add('today-marker');
+      fitGrid.appendChild(div); d.setDate(d.getDate() + 1);
     }
-  } else {
-    items.forEach((item, idx) => { html += renderSwapItem(item, idx); });
+    fitGrid.parentElement.scrollLeft = fitGrid.scrollWidth;
   }
-  html += '</div>';
-  html += `<div class="swap-totals" id="swap-totals-${mealId}"><strong>0</strong> cal &middot; 0g P &middot; 0g C &middot; 0g F</div>`;
-  html += `<button class="meal-swap-save" onclick="applyPlate(this)">Log This</button>`;
-  html += `<button class="swap-custom-toggle" onclick="showCustomFallback(this)">Ate something else? Enter custom</button>`;
-  html += `<div class="swap-custom-row" style="display:none"><input type="text" placeholder="Describe what you ate..."><input type="number" placeholder="Estimated calories"><button class="meal-swap-save" onclick="saveCustomSwap(this)">Log custom</button></div>`;
-  form.innerHTML = html;
-  form.classList.add('visible');
-  form.querySelectorAll('.swap-qty button').forEach(qBtn => {
-    qBtn.addEventListener('click', () => {
-      const valEl = qBtn.parentElement.querySelector('.swap-qty-val');
-      let val = parseInt(valEl.textContent);
-      if (qBtn.textContent.includes('+')) val++; else val = Math.max(0, val - 1);
-      valEl.textContent = val;
-      valEl.classList.toggle('active', val > 0);
-      updateSwapTotals(form, mealId);
-    });
-  });
-}
 
-function renderSwapItem(item, idx) {
-  return `<div class="swap-item" data-idx="${idx}">
-    <span class="swap-item-name">${item.name} <span class="swap-item-unit">/ ${item.unit}</span></span>
-    <span class="swap-item-cal">${item.cal} cal</span>
-    <div class="swap-qty"><button>\u2212</button><span class="swap-qty-val">0</span><button>+</button></div>
-  </div>`;
-}
-
-function updateSwapTotals(form, mealId) {
-  const items = SUBSTITUTE_ITEMS[mealId];
-  let cal = 0, p = 0, c = 0, f = 0;
-  form.querySelectorAll('.swap-item').forEach(row => {
-    const idx = parseInt(row.dataset.idx);
-    const qty = parseInt(row.querySelector('.swap-qty-val').textContent);
-    if (qty > 0 && items[idx]) { cal += items[idx].cal * qty; p += items[idx].p * qty; c += items[idx].c * qty; f += items[idx].f * qty; }
-  });
-  const el = document.getElementById('swap-totals-' + mealId);
-  if (el) el.innerHTML = `<strong>${cal}</strong> cal &middot; ${p}g P &middot; ${c}g C &middot; ${f}g F`;
-}
-
-function applyPlate(btn) {
-  const form = btn.closest('.meal-swap-form');
-  const li = form.closest('li');
-  const checkbox = li.querySelector('input[type="checkbox"]');
-  const mealId = checkbox.id;
-  const items = SUBSTITUTE_ITEMS[mealId];
-  let cal = 0, p = 0, c = 0, f = 0, fiber = 0;
-  const plateParts = [];
-  form.querySelectorAll('.swap-item').forEach(row => {
-    const idx = parseInt(row.dataset.idx);
-    const qty = parseInt(row.querySelector('.swap-qty-val').textContent);
-    if (qty > 0 && items[idx]) {
-      cal += items[idx].cal * qty; p += items[idx].p * qty; c += items[idx].c * qty; f += items[idx].f * qty;
-      fiber += (items[idx].fiber || 0) * qty;
-      plateParts.push(`${qty}x ${items[idx].name}`);
+  const nutGrid = document.getElementById('heatmap-nutrition');
+  if (nutGrid) {
+    nutGrid.innerHTML = '';
+    const tgt = MEAL_TARGETS;
+    const d = new Date(earliest);
+    while (d <= today) {
+      const key = d.toISOString().slice(0, 10);
+      const div = document.createElement('div'); div.className = 'hm-day';
+      if (d > today) div.classList.add('future');
+      const dayData = NUTRITION_LOG[key];
+      if (dayData && dayData.totals) {
+        const t = dayData.totals;
+        const ratios = [Math.min(t.cal / tgt.cal, 1), Math.min(t.p / tgt.p, 1), Math.min(t.c / tgt.c, 1), Math.min(t.f / tgt.f, 1)];
+        const avg = ratios.reduce((s, r) => s + r, 0) / 4;
+        if (avg >= 0.9) div.classList.add('nutrition-great');
+        else if (avg >= 0.8) div.classList.add('nutrition-good');
+        else if (avg >= 0.5) div.classList.add('nutrition-decent');
+        else div.classList.add('nutrition-poor');
+      }
+      if (key === BRIEF_DATE) div.classList.add('today-marker');
+      nutGrid.appendChild(div); d.setDate(d.getDate() + 1);
     }
-  });
-  if (plateParts.length === 0) return;
-  checkbox.dataset.cal = cal; checkbox.dataset.p = p; checkbox.dataset.c = c; checkbox.dataset.f = f;
-  checkbox.dataset.onplan = 'false';
-  MEAL_FIBER[mealId] = fiber;
-  const mealName = li.querySelector('.meal-name');
-  const calDisplay = li.querySelector('.meal-cal');
-  const origName = mealName.textContent.split('\n')[0].trim();
-  const desc = plateParts.join(', ');
-  mealName.innerHTML = `<s style="color:var(--text-muted);font-size:11px">${origName}</s><br><span style="color:var(--amber);font-weight:600;font-size:12px">${desc}</span>`;
-  calDisplay.textContent = cal.toLocaleString() + ' cal';
-  calDisplay.style.color = 'var(--amber)';
-  checkbox.checked = true;
-  form.classList.remove('visible');
-  saveState();
-  updateMealTracker();
+    nutGrid.parentElement.scrollLeft = nutGrid.scrollWidth;
+  }
 }
 
-function showCustomFallback(btn) {
-  const row = btn.nextElementSibling;
-  row.style.display = row.style.display === 'none' ? 'block' : 'none';
-}
-
-function saveCustomSwap(btn) {
-  const container = btn.parentElement;
-  const li = container.closest('li');
-  const form = container.closest('.meal-swap-form');
-  const checkbox = li.querySelector('input[type="checkbox"]');
-  const inputs = container.querySelectorAll('input');
-  const text = inputs[0].value.trim();
-  const cal = parseInt(inputs[1].value) || 0;
-  if (!text && !cal) return;
-  checkbox.dataset.onplan = 'false';
-  if (cal) { checkbox.dataset.cal = cal; checkbox.dataset.p = '0'; checkbox.dataset.c = '0'; checkbox.dataset.f = '0'; }
-  const mealName = li.querySelector('.meal-name');
-  const calDisplay = li.querySelector('.meal-cal');
-  mealName.innerHTML = `<s style="color:var(--text-muted);font-size:11px">${mealName.textContent.split('\n')[0].trim()}</s><br><span style="color:var(--amber);font-weight:600;font-size:12px">${text || 'custom'}</span>`;
-  if (cal) { calDisplay.textContent = cal.toLocaleString() + ' cal'; calDisplay.style.color = 'var(--amber)'; }
-  checkbox.checked = true;
-  form.classList.remove('visible');
-  saveState();
-  updateMealTracker();
-}
-
-// ===== STATE PERSISTENCE (localStorage) =====
+// ===== STATE PERSISTENCE =====
 function saveState() {
-  const state = {};
-  document.querySelectorAll('input[type="checkbox"]').forEach(box => {
-    if (box.id) state[box.id] = box.checked;
-  });
-  try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    stored[BRIEF_DATE] = state;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
-  } catch (e) {}
+  const state = { checkboxes: {}, meals: LOGGED_MEALS };
+  document.querySelectorAll('input[type="checkbox"]').forEach(box => { if (box.id) state.checkboxes[box.id] = box.checked; });
+  try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); s[BRIEF_DATE] = state; localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
 }
 
 function loadSavedState() {
   try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    const today = stored[BRIEF_DATE] || {};
-    Object.entries(today).forEach(([id, checked]) => {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const today = s[BRIEF_DATE] || {};
+    const checks = today.checkboxes || {};
+    Object.entries(checks).forEach(([id, checked]) => {
       const box = document.getElementById(id);
-      if (box) {
-        box.checked = checked;
-        const label = box.nextElementSibling;
-        if (label && label.tagName === 'LABEL') label.classList.toggle('done', checked);
-      }
+      if (box) { box.checked = checked; const label = box.nextElementSibling; if (label && label.tagName === 'LABEL') label.classList.toggle('done', checked); }
     });
-    updateHitListProgress();
-    updateMealTracker();
+    if (today.meals) {
+      LOGGED_MEALS = today.meals;
+      for (const [slotId, items] of Object.entries(LOGGED_MEALS)) { if (items.length > 0) renderSlotItems(slotId); }
+    }
+    updateHitListProgress(); updateMealTracker();
     document.querySelectorAll('.ab-project').forEach(p => updateAbProgress(p.dataset.project));
-    updateAbTotalProgress();
   } catch (e) {}
 }
 
-// ===== ATTACH HANDLERS (after render) =====
+// ===== ATTACH HANDLERS =====
 function attachHandlers() {
-  // Checkbox handlers
   document.querySelectorAll('input[type="checkbox"]').forEach(box => {
     box.addEventListener('change', () => {
       const label = box.nextElementSibling;
       if (label && label.tagName === 'LABEL') label.classList.toggle('done', box.checked);
       saveState();
       if (box.id.startsWith('hl-')) updateHitListProgress();
-      if (box.id.startsWith('meal-')) {
-        updateMealTracker();
-      }
-      if (box.dataset.fitness) {
-        if (box.checked) showFitnessForm(box); else hideFitnessForm(box);
-      }
-      if (box.dataset.reminderName) {
-        if (box.checked) showUndoToast(box); else cancelUndoForBox(box);
-      }
+      if (box.dataset.project) updateAbProgress(box.dataset.project);
     });
   });
-
-  // Action Board handlers
-  document.querySelectorAll('.ab-checklist input[type="checkbox"]').forEach(box => {
-    box.addEventListener('change', () => {
-      const label = box.nextElementSibling || box.closest('li').querySelector('label');
-      if (label) label.classList.toggle('done', box.checked);
-      const project = box.dataset.project;
-      updateAbProgress(project);
-      updateAbTotalProgress();
-      saveState();
-    });
-  });
-
-  // Load heatmap
-  loadHeatmap();
-}
-
-// ===== HEATMAP =====
-function loadHeatmap() {
-  const grid = document.getElementById('heatmap');
-  if (!grid) return;
-  const today = new Date(BRIEF_DATE);
-  const map = {};
-  HEATMAP_DATA.forEach(e => { if (!map[e.date]) map[e.date] = new Set(); map[e.date].add(e.type); });
-  for (let i = 55; i >= 0; i--) {
-    const d = new Date(today); d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    const div = document.createElement('div');
-    div.className = 'hm-day';
-    const acts = map[key];
-    if (acts) {
-      if (acts.has('run') && acts.has('gym')) div.classList.add('both');
-      else if (acts.has('run')) div.classList.add('run');
-      else if (acts.has('gym')) div.classList.add('gym');
-    }
-    if (i === 0) div.classList.add('today-marker');
-    grid.appendChild(div);
-  }
 }
 
 // ===== GO =====
